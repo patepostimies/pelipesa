@@ -22,3 +22,21 @@ Avaa `index.html` selaimessa. Kaikki pelit ovat tavallisia HTML/CSS/JavaScript-t
 - Julkaisun jälkeen saat osoitteen muodossa `projektin-nimi.pages.dev`.
 
 Sivusto on julkinen. Älä lisää repositorioon salasanoja, API-avaimia tai yksityisiä tietoja.
+
+
+## Ennätysjärjestelmä ja ylläpito
+
+Backend-toteutus on tiedostossa `_worker.js`. Se tarvitsee Cloudflare Workerille D1-sidonnan nimellä `DB`, tietokannan skeeman tiedostosta `db/schema.sql`, sekä Worker-secrets-arvot `ADMIN_PASSWORD` ja `SESSION_SECRET`.
+
+Cloudflare Dashboardissa:
+1. Luo D1 Database nimellä `pelipesa-scores`.
+2. Avaa D1:n Console ja suorita koko `db/schema.sql`-tiedoston SQL.
+3. Avaa Worker > Settings > Bindings > Add > D1 database. Binding name: `DB`; valitse luotu tietokanta.
+4. Avaa Worker > Settings > Variables and Secrets. Lisää salaisuudet `ADMIN_PASSWORD` (vahva oma salasana) ja `SESSION_SECRET` (pitkä satunnainen merkkijono, vähintään 32 merkkiä).
+5. Tallenna ja käynnistä uusi deployment tarvittaessa.
+
+Ylläpito: `/admin/`. Admin-salasanaa ei tallenneta GitHubiin. Älä koskaan lisää salaisuuksia lähdekoodiin.
+
+Päivä lasketaan palvelimella aikavyöhykkeellä Europe/Helsinki. Päivän parhaat tulokset säilyvät arkistossa; julkinen päivätaulu vaihtuu automaattisesti keskiyöllä. All-time-taulu näyttää jokaisen nimimerkin parhaan tuloksen koko arkistosta.
+
+Huomio: selainpelin pistemäärä lähetetään palvelimelle asiakkaalta. Tämä sopii rentoon yhteisöpeliin, mutta ei ole huijaussuojattu kilpailujärjestelmä. Nimimerkkejä ei varmenneta kirjautumisella.
