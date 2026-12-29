@@ -6,7 +6,7 @@
   <title>Pelikirjasto</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">▶</span><span>PELIPESÄ</span></a><div class="top-actions"><span class="top-note">OMA PELIKIRJASTO</span><span id="player-label" class="player-label" hidden></span><button id="end-session" class="end-session" hidden>Lopeta pelaaminen</button></div></header>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">▶</span><span>PELIPESÄ</span></a><div class="top-actions"><div class="admin-menu"><button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-label="Avaa valikko" aria-expanded="false"><span></span><span></span><span></span></button><div id="admin-menu-panel" class="admin-menu-panel" hidden><a href="/admin/">Ylläpito</a></div></div><span class="top-note">OMA PELIKIRJASTO</span><span id="player-label" class="player-label" hidden></span><button id="end-session" class="end-session" hidden>Lopeta pelaaminen</button></div></header>
   <main class="shell">
     <section class="hero"><div class="eyebrow">TERVETULOA PELIKIRJASTOON</div><h1>Valitse peli.<br><span>Paina pelaamaan.</span></h1><p>Kaikki omat selainpelit yhdessä paikassa. Toimii tietokoneella, tabletilla ja puhelimella.</p>
       <div class="hero-stats"><div><strong id="game-count">1</strong><small>PELIÄ</small></div><div><strong>100%</strong><small>SELAIMESSA</small></div><div><strong>24/7</strong><small>PELATTAVISSA</small></div></div>
@@ -19,4 +19,4 @@
     <footer><span>PELIPESÄ</span><span>Uusia pelejä lisätään kokoelmaan vähitellen.</span></footer>
   </main>
   <script src="player.js"></script><script src="games.js"></script><script src="app.js"></script>
-</body></html>
+<script>const menuButton=document.querySelector("#admin-menu-toggle"),menuPanel=document.querySelector("#admin-menu-panel");menuButton.addEventListener("click",()=>{const open=menuPanel.hidden;menuPanel.hidden=!open;menuButton.setAttribute("aria-expanded",String(open));});document.addEventListener("click",e=>{if(!e.target.closest(".admin-menu")){menuPanel.hidden=true;menuButton.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",e=>{if(e.key==="Escape"){menuPanel.hidden=true;menuButton.setAttribute("aria-expanded","false");}});</script></body></html>
