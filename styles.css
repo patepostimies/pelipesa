@@ -29,3 +29,13 @@ body[data-theme="white"] .brand-logo img{filter:drop-shadow(0 2px 7px #17203322)
 body[data-theme="pink"] .brand-logo img,body[data-theme="green"] .brand-logo img{filter:drop-shadow(0 2px 8px #24372d22);opacity:1}
 body[data-theme="black"] .brand-logo img{filter:drop-shadow(0 2px 8px #fff2)}
 @media(max-width:520px){.brand-logo{height:58px;padding:4px 5px}.brand-logo img{width:178px;height:50px;max-width:44vw}}
+
+/* Pastelliset, selvästi vaaleammat väriteemat */
+body[data-theme="pink"]{color-scheme:light;--bg:#fff0f4;--panel:#fffafd;--muted:#886b78;--text:#452b37;--accent:#d98eaa;--line:#efd4df;--surface:linear-gradient(145deg,#fffafd,#fce8ef);--surface-solid:#fffafd;--input-bg:#fff;--card-art:radial-gradient(circle at 50% 50%,#f8dce6,#f3e7ed 65%,#fceef3);background:radial-gradient(ellipse at 75% -10%,#f9dce6 0,transparent 48%),var(--bg)}
+body[data-theme="green"]{color-scheme:light;--bg:#edf4ee;--panel:#fbfdfb;--muted:#657c6c;--text:#263d2e;--accent:#8fbaa0;--line:#d2e2d6;--surface:linear-gradient(145deg,#fbfdfb,#e5efe7);--surface-solid:#fbfdfb;--input-bg:#fff;--card-art:radial-gradient(circle at 50% 50%,#d4e5d8,#e6efe8 65%,#f1f6f1);background:radial-gradient(ellipse at 75% -10%,#dcebe0 0,transparent 48%),var(--bg)}
+body[data-theme="pink"] .filter.active,body[data-theme="pink"] .play,body[data-theme="pink"] .player-entry button,body[data-theme="pink"] .controls button,body[data-theme="pink"] .start,body[data-theme="pink"] .action,body[data-theme="pink"] .leader-tabs button.active{background:#d98eaa!important;color:#fff!important;border-color:#d98eaa!important}
+body[data-theme="green"] .filter.active,body[data-theme="green"] .play,body[data-theme="green"] .player-entry button,body[data-theme="green"] .controls button,body[data-theme="green"] .start,body[data-theme="green"] .action,body[data-theme="green"] .leader-tabs button.active{background:#789f85!important;color:#fff!important;border-color:#789f85!important}
+body[data-theme="pink"] .end-session,body[data-theme="green"] .end-session,body[data-theme="pink"] .pad button,body[data-theme="green"] .pad button{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
+/* Poista logon tumman taustalevyn näkyminen luminanssisuotimella */
+.brand-logo{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow:visible}
+.brand-logo img{border-radius:0!important;filter:url(#logo-bg-key)!important;mix-blend-mode:normal;opacity:1;-webkit-mask-image:none!important;mask-image:none!important}
