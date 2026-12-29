@@ -1,68 +1,27 @@
-/* Neljä värikästä oppimispeliä – yhteinen käyttöliittymä */
+/* Pelipesän neljän oikean oppimispelin arcade-käyttöliittymä */
 .learning-body{min-height:100vh;background:radial-gradient(ellipse at 70% -10%,#dbeafe 0,transparent 42%),var(--bg)}
-.learning-wrap{max-width:1120px;margin:26px auto 60px;padding:0 22px}
-.learning-back{display:inline-flex;align-items:center;gap:7px;color:var(--text);text-decoration:none;font-size:13px;font-weight:800;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
-.player-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0;padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;font-size:13px;color:var(--muted)}
-.player-strip strong{color:var(--text)}
-.player-strip button{background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer;font-weight:700}
-.learning-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:20px;padding:25px 28px;border:1px solid var(--line);border-radius:23px;background:linear-gradient(130deg,var(--hero-a),var(--hero-b));color:#18233a;box-shadow:0 14px 36px #0000000c}
-.learning-hero:before,.learning-hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff35;pointer-events:none}
-.learning-hero:before{width:190px;height:190px;right:80px;top:-115px}
-.learning-hero:after{width:120px;height:120px;right:-28px;bottom:-75px}
-.learning-kicker{font-size:11px;font-weight:900;letter-spacing:.15em;text-transform:uppercase;opacity:.72}
-.learning-hero h1{font:800 clamp(28px,4vw,43px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:8px 0}
-.learning-hero p{max-width:540px;font-size:14px;line-height:1.55;margin:0;color:#26344a}
-.mascot-zone{display:flex;justify-content:center;align-items:center;min-height:135px;position:relative;z-index:1}
-.mascot{display:grid;place-items:center;width:130px;height:130px;border-radius:38px;background:#ffffffa8;box-shadow:0 12px 25px #00000014;font-size:76px;transform:rotate(5deg)}
-.mascot-spark{position:absolute;font-size:26px}.mascot-spark.one{right:18%;top:5px}.mascot-spark.two{left:16%;bottom:8px}
-.learning-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:20px;margin-top:20px;align-items:start}
-.play-panel,.leader-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
-.play-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
-.round-label{font-size:12px;font-weight:800;color:var(--muted)}
-.score-pill{background:var(--accent);color:#152235;border-radius:999px;padding:9px 14px;font-weight:900;font-size:14px;white-space:nowrap}
-.progress-track{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:5px 0 18px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#fbbf24,#22c55e);border-radius:99px;transition:width .25s}
-.question-box{padding:20px 14px 17px;border-radius:17px;background:var(--scene-bg);text-align:center;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.question-number{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--scene-ink);opacity:.7}
-.question-text{font:800 clamp(20px,3vw,27px)/1.25 'Space Grotesk',sans-serif;color:var(--scene-ink);margin:10px 0 12px}
-.question-object{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;color:var(--scene-ink)}
-.object-emoji{font-size:54px;line-height:1;filter:drop-shadow(0 5px 4px #0002)}
-.object-label{font-weight:800;font-size:15px}
-.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0 12px}
-.answer-choice{min-height:64px;display:flex;justify-content:center;align-items:center;gap:10px;padding:11px 13px;border:2px solid var(--line);border-radius:14px;background:var(--surface-solid);color:var(--text);font:800 16px 'DM Sans',sans-serif;cursor:pointer;transition:transform .12s,border-color .12s,background .12s}
-.answer-choice:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent)}
-.answer-choice:focus-visible,.learning-back:focus-visible,.player-strip button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
-.answer-choice:disabled{cursor:default;opacity:1}
-.answer-choice.correct{background:#dcfce7;color:#14532d;border-color:#22c55e}
-.answer-choice.wrong{background:#fee2e2;color:#991b1b;border-color:#ef4444}
-.choice-icon{font-size:25px}
-.feedback{min-height:43px;border-radius:12px;padding:10px 13px;background:var(--surface-solid);color:var(--muted);font-size:13px;line-height:1.45;text-align:center}
-.feedback.good{background:#dcfce7;color:#14532d;font-weight:800}
-.feedback.try{background:#fff1d6;color:#854d0e;font-weight:700}
-.round-actions{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:13px}
-.round-actions button{border:0;border-radius:11px;padding:12px 18px;background:var(--accent);color:#172033;font-weight:900;cursor:pointer}
-.round-actions button[hidden]{display:none}
-.retry-save{background:#fff1d6!important;color:#854d0e!important}
-.leader-panel h2{font:800 22px 'Space Grotesk',sans-serif;margin:0 0 5px}
-.leader-date{color:var(--muted);font-size:11px;line-height:1.5}
-.leader-tabs{display:flex;gap:7px;margin:15px 0 12px}
-.leader-tabs button{flex:1;background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 8px;font-size:12px;font-weight:800;cursor:pointer}
-.leader-tabs button.active{background:var(--accent);color:#172033;border-color:var(--accent)}
-.leader-list{list-style:none;padding:0;margin:0;counter-reset:rank}
-.leader-list li{counter-increment:rank;display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:13px}
-.leader-list li:before{content:counter(rank);display:grid;place-items:center;width:24px;height:24px;flex:0 0 24px;border-radius:50%;background:var(--surface-solid);color:var(--muted);font-size:11px;font-weight:900}
-.leader-list li:first-child:before{background:#fde68a;color:#78350f}
-.leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.leader-points{font-weight:900;color:var(--accent);white-space:nowrap}
-.leader-note{font-size:11px;color:var(--muted);line-height:1.5;margin:13px 0 0}
-.learning-footnote{font-size:11px;color:var(--muted);line-height:1.5;margin:13px 2px 0}
-.learning-body[data-game="math"]{--hero-a:#bfdbfe;--hero-b:#a5f3fc;--scene-bg:#dbeafe;--scene-ink:#1e3a8a}
-.learning-body[data-game="finnish"]{--hero-a:#fde68a;--hero-b:#fbcfe8;--scene-bg:#fff0c2;--scene-ink:#713f12}
-.learning-body[data-game="environment"]{--hero-a:#bbf7d0;--hero-b:#bef264;--scene-bg:#dcfce7;--scene-ink:#14532d}
-.learning-body[data-game="english"]{--hero-a:#c4b5fd;--hero-b:#fbcfe8;--scene-bg:#ede9fe;--scene-ink:#4c1d95}
-@media(max-width:780px){.learning-layout{grid-template-columns:1fr}.learning-hero{grid-template-columns:1fr .45fr;padding:20px}.mascot{width:100px;height:100px;font-size:60px}.learning-wrap{margin-top:18px}}
-@media(max-width:520px){.learning-wrap{padding:0 13px}.learning-hero{grid-template-columns:1fr;padding:20px}.mascot-zone{min-height:80px;justify-content:flex-start}.mascot{width:78px;height:78px;border-radius:23px;font-size:48px}.mascot-spark.one{left:90px;right:auto}.mascot-spark.two{left:48px}.play-panel,.leader-panel{padding:14px}.answers{gap:8px}.answer-choice{min-height:62px;padding:9px;font-size:14px}.object-emoji{font-size:46px}.player-strip{font-size:11px}.player-strip button{padding:7px 8px}}
-
-.mascot-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;position:relative;z-index:1}
-.mascot-caption{max-width:190px;text-align:center;color:#26344a;font-size:12px;font-weight:800;line-height:1.35}
-@media(max-width:520px){.mascot-wrap{flex-direction:row;gap:12px}.mascot-caption{text-align:left}.mascot-zone{justify-content:flex-start}}
+.learning-wrap{max-width:1120px;margin:22px auto 55px;padding:0 22px}
+.learning-back{display:inline-flex;align-items:center;color:var(--text);text-decoration:none;font-size:13px;font-weight:800;padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.player-strip{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:13px 0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:13px;font-size:13px;color:var(--muted)}
+.player-strip strong{color:var(--text)}.player-strip button{background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer;font-weight:700}
+.learning-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.35fr .65fr;align-items:center;gap:20px;padding:22px 27px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,var(--hero-a),var(--hero-b));color:#18233a}
+.learning-hero:after{content:"";position:absolute;width:170px;height:170px;right:-40px;bottom:-115px;border-radius:50%;background:#ffffff55}
+.learning-kicker{font-size:10px;font-weight:900;letter-spacing:.15em;opacity:.72}.learning-hero h1{font:800 clamp(27px,4vw,41px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:8px 0}.learning-hero p{max-width:590px;font-size:14px;line-height:1.5;margin:0;color:#26344a}
+.mascot-zone{display:flex;justify-content:center;align-items:center;min-height:112px;position:relative;z-index:1}.mascot-wrap{display:flex;flex-direction:column;align-items:center;gap:7px}.mascot{display:grid;place-items:center;width:104px;height:104px;border-radius:30px;background:#ffffffa8;box-shadow:0 10px 22px #00000014;font-size:62px;transform:rotate(4deg)}.mascot-caption{max-width:190px;text-align:center;color:#26344a;font-size:11px;font-weight:800}
+.mascot-spark{position:absolute;font-size:24px}.mascot-spark.one{right:18%;top:3px}.mascot-spark.two{left:16%;bottom:3px}
+.game-hud{display:grid;grid-template-columns:105px 125px 120px minmax(180px,1fr);gap:10px;margin:17px 0}
+.game-hud>div{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 13px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0}
+.game-hud small{color:var(--muted);font-size:9px;font-weight:900;letter-spacing:.1em}.game-hud strong{font:800 21px 'Space Grotesk';color:var(--text);overflow-wrap:anywhere}.game-hud .target-card strong{font-size:17px}
+.arcade-panel,.arcade-leader{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:15px;min-width:0}
+.arcade-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:1px 2px 12px}.arcade-toolbar>span{font-size:12px;color:var(--muted);font-weight:700;line-height:1.4}.toolbar-actions{display:flex;gap:8px}.toolbar-actions button{border:1px solid var(--line);background:var(--surface-solid);color:var(--text);border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}.toolbar-actions button:disabled{opacity:.45;cursor:default}.toolbar-actions .start-game{background:var(--accent);border-color:var(--accent);color:#152235}
+.canvas-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#dbeafe}.canvas-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:15/8;touch-action:none}
+.math-challenge{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#172033a8}.math-challenge[hidden]{display:none}.math-challenge form{width:min(390px,100%);padding:22px;border-radius:18px;background:#fff;color:#172033;box-shadow:0 15px 50px #0005}.math-challenge small{font-size:10px;letter-spacing:.13em;font-weight:900;color:#4d678a}.math-challenge h2{font:800 28px 'Space Grotesk';margin:12px 0 18px}.math-challenge label{font-size:12px;font-weight:800}.math-entry{display:flex;gap:8px;margin-top:7px}.math-entry input{width:100px;border:2px solid #cbd5e1;border-radius:9px;padding:10px;font:700 19px 'DM Sans'}.math-entry button{border:0;border-radius:9px;background:#2563eb;color:#fff;padding:10px 16px;font-weight:900}.math-challenge p{min-height:18px;margin:10px 0 0;color:#475569;font-size:12px;font-weight:700}
+.arcade-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 2px 0}.control-instructions{font-size:12px;color:var(--muted);line-height:1.5}.touch-pad{display:flex;gap:6px;align-items:center}.touch-pad button{width:42px;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--surface-solid);color:var(--text);font-size:17px;font-weight:900;touch-action:none;user-select:none}.touch-pad button:active{background:var(--accent)}
+.bin-controls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:10px 0 4px}.bin-controls[hidden]{display:none}.bin-controls button{border:1px solid var(--line);border-radius:11px;background:var(--surface-solid);color:var(--text);padding:9px 5px;font-weight:800;font-size:11px;cursor:pointer}.bin-controls button span{display:block;font-size:23px;margin-bottom:4px}.bin-controls button:hover{border-color:var(--accent);background:var(--accent)}
+.game-tip{margin:8px 2px 1px;color:var(--muted);font-size:11px;line-height:1.5}
+.speak-word{border:1px solid #d5deeb;background:#f8fafc;color:#334155;border-radius:8px;padding:5px 9px;margin-top:5px;font:700 11px 'DM Sans',sans-serif;cursor:pointer}.speak-word:hover{background:#e8eef8}
+.arcade-leader{margin-top:17px}.arcade-leader h2{font:800 21px 'Space Grotesk';margin:0 0 5px}.leader-date{color:var(--muted);font-size:11px}.leader-tabs{display:flex;gap:7px;margin:12px 0}.leader-tabs button{background:var(--surface-solid);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}.leader-tabs button.active{background:var(--accent);color:#172033;border-color:var(--accent)}.leader-list{list-style:none;padding:0;margin:0;counter-reset:rank}.leader-list li{counter-increment:rank;display:flex;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}.leader-list li:before{content:counter(rank);display:grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:var(--surface-solid);color:var(--muted);font-size:11px;font-weight:900}.leader-list li:first-child:before{background:#fde68a;color:#78350f}.leader-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.leader-points{font-weight:900;color:var(--accent);white-space:nowrap}.leader-note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.learning-body[data-game="math"]{--hero-a:#bfdbfe;--hero-b:#a5f3fc}.learning-body[data-game="finnish"]{--hero-a:#fde68a;--hero-b:#fbcfe8}.learning-body[data-game="environment"]{--hero-a:#bbf7d0;--hero-b:#bef264}.learning-body[data-game="english"]{--hero-a:#c4b5fd;--hero-b:#fbcfe8}
+body[data-theme="pink"] .toolbar-actions .start-game,body[data-theme="green"] .toolbar-actions .start-game{color:#fff}
+@media(max-width:700px){.learning-layout{grid-template-columns:1fr}.learning-wrap{margin-top:15px}.game-hud{grid-template-columns:repeat(3,minmax(0,1fr))}.game-hud .target-card{grid-column:1/-1}.canvas-wrap canvas{aspect-ratio:1.5}.bin-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.learning-wrap{padding:0 12px}.learning-hero{grid-template-columns:1fr;padding:18px}.mascot-zone{min-height:80px;justify-content:flex-start}.mascot-wrap{flex-direction:row;gap:11px}.mascot{width:72px;height:72px;font-size:43px;border-radius:22px}.mascot-caption{text-align:left}.mascot-spark.one{left:90px;right:auto}.mascot-spark.two{left:45px}.arcade-panel,.arcade-leader{padding:10px}.arcade-toolbar{align-items:flex-start;flex-direction:column}.toolbar-actions{width:100%}.toolbar-actions button{flex:1}.arcade-controls{align-items:flex-start;flex-direction:column}.touch-pad{align-self:center}.touch-pad button{width:49px;height:42px}.game-hud{gap:6px}.game-hud>div{padding:8px}.game-hud strong{font-size:18px}.game-hud .target-card strong{font-size:15px}.canvas-wrap canvas{aspect-ratio:1.15}.bin-controls{grid-template-columns:repeat(3,minmax(0,1fr))}}

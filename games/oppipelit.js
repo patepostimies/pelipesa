@@ -1,111 +1,89 @@
 (function(){
 "use strict";
-const configs={
- math:{id:"avaruuslaskut",title:"Avaruuden laskumestari",kicker:"MATEMATIIKKA · 2. LUOKKA",subtitle:"Auta rakettia matkaan ratkaisemalla yhteen- ja vähennyslaskuja. Jokainen oikea vastaus lataa rakettiin lisää voimaa!",mascot:"🚀",mascotText:"Robotti Ruu tarvitsee apuasi!",scene:"math"},
- finnish:{id:"sanapaja",title:"Pöllön sanapaja",kicker:"SUOMEN KIELI · 2. LUOKKA",subtitle:"Etsi kuvan sana ja tarkista sen kirjoitusasu. Harjoittelet erityisesti kaksoiskonsonantteja ja pitkiä äänteitä.",mascot:"🦉",mascotText:"Pöllö Pirkko etsii taitavaa sanaseikkailijaa!",scene:"finnish"},
- environment:{id:"siilikierratys",title:"Siilin kierrätyspuoti",kicker:"YMPÄRISTÖOPPI · 2. LUOKKA",subtitle:"Auta Siiri-siiliä lajittelemaan tavarat oikeisiin astioihin. Opit, miten arjen jätteet lajitellaan.",mascot:"🦔",mascotText:"Pidetään yhdessä huolta luonnosta!",scene:"environment"},
- english:{id:"animalsafari",title:"Eläinsafari – Animal Safari",kicker:"ENGLANTI · 2. LUOKKA",subtitle:"Lähde viidakkoon etsimään eläimiä. Yhdistä suomenkielinen eläinnimi englanninkieliseen sanaan.",mascot:"🦁",mascotText:"Leo-leijona näyttää sinulle tien!",scene:"english"}
-};
-const type=document.body.dataset.game,config=configs[type];
-if(!config)return;
 const $=id=>document.getElementById(id);
-const ui={title:$("game-title"),kicker:$("game-kicker"),subtitle:$("game-subtitle"),mascot:$("mascot"),mascotText:$("mascot-text"),player:$("player-name-display"),end:$("end-session"),score:$("score"),correct:$("correct-count"),progress:$("progress-fill"),progressText:$("progress-text"),qNumber:$("question-number"),qText:$("question-text"),visual:$("question-visual"),visualLabel:$("visual-label"),answers:$("answers"),feedback:$("feedback"),replay:$("replay"),retry:$("retry-save"),saveStatus:$("save-status"),boardDate:$("board-date"),board:$("leader-list")};
+const type=document.body.dataset.game;
+const configs={
+ math:{id:"avaruuslaskut",title:"Avaruuden laskumestari",kicker:"MATEMATIIKKA · 2. LUOKKA",subtitle:"Ohjaa astronauttia tasoilla, hyppää esteiden yli ja kerää avaruustähtiä. Tähtipisteellä raketti kysyy laskutehtävän ennen seuraavaa tasoa.",mascot:"🚀",mascotText:"Ruu-robotti odottaa kyytiä!",help:"Liiku ← → tai A/D. Hyppää välilyönnillä, W:llä tai ↑-näppäimellä.",tip:"Kerää tähti jokaisella tasolla. Tähden luona pysähdyt ratkaisemaan laskun. Viisi tasoa vie raketin perille."},
+ finnish:{id:"sanapaja",title:"Pöllön sanapaja",kicker:"SUOMEN KIELI · 2. LUOKKA",subtitle:"Liikuta pöllön kirjainkoria ja nappaa putoavat kirjaimet oikeassa järjestyksessä. Täydennä sana kirjain kirjaimelta!",mascot:"🦉",mascotText:"Pirkko-pöllö tarvitsee kirjainapua!",help:"Liikuta koria ← → tai A/D-näppäimillä. Kerää sanan seuraava oikea kirjain.",tip:"Oikeasta kirjaimesta saat 10 pistettä. Väärä kirjain vie yhden sydämen. Täydennä viisi sanaa."},
+ environment:{id:"siilikierratys",title:"Siilin kierrätyspuoti",kicker:"YMPÄRISTÖOPPI · 2. LUOKKA",subtitle:"Roskat kulkevat liukuhihnaa pitkin. Lajittele jokainen oikeaan astiaan ennen kuin se putoaa hihnalta!",mascot:"🦔",mascotText:"Siiri pitää luonnosta huolta!",help:"Odota, että tavara saapuu lajittelualueelle. Valitse oikea astia painamalla sitä tai näppäintä 1–6.",tip:"Lajittele biojäte, paperi, kartonki, lasi, metalli ja muovipakkaukset. Hihna nopeutuu pelin edetessä."},
+ english:{id:"animalsafari",title:"Eläinsafari – Animal Safari",kicker:"ENGLANTI · 2. LUOKKA",subtitle:"Tutki viidakkoa ja etsi oikea eläin englanninkielisen vihjeen perusteella. Kulje itse eläimen luo!",mascot:"🦁",mascotText:"Leo-leijona näyttää reitin!",help:"Suunnista nuolinäppäimillä tai W/A/S/D-näppäimillä. Etsi eläin, jonka englanninkielinen nimi näkyy tavoitteessa.",tip:"Löydä kahdeksan eläintä. Voit painaa kaiutinkuvaketta kuullaksesi englanninkielisen sanan."}
+};
+const cfg=configs[type];if(!cfg)return;
 const player=window.PelipesaPlayer&&PelipesaPlayer.get();
 if(!player){location.replace("../../");return;}
-ui.player.textContent=player;
+const canvas=$("game-canvas"),ctx=canvas.getContext("2d");
+const ui={title:$("game-title"),kicker:$("game-kicker"),subtitle:$("game-subtitle"),mascot:$("mascot"),mascotText:$("mascot-text"),player:$("player-name-display"),end:$("end-session"),score:$("score"),task:$("task-count"),lives:$("lives"),target:$("target-text"),targetLabel:$("target-label"),status:$("game-status"),start:$("start-game"),pause:$("pause-game"),help:$("control-help"),tip:$("game-tip"),math:$("math-challenge"),mathForm:$("math-form"),mathQ:$("math-question"),mathA:$("math-answer"),mathFeedback:$("math-feedback"),bins:$("bin-controls"),boardDate:$("board-date"),board:$("leader-list")};
+ui.player.textContent=player;ui.title.textContent=cfg.title;ui.kicker.textContent=cfg.kicker;ui.subtitle.textContent=cfg.subtitle;ui.mascot.textContent=cfg.mascot;ui.mascotText.textContent=cfg.mascotText;ui.help.textContent=cfg.help;ui.tip.textContent=cfg.tip;
+document.body.dataset.theme=localStorage.getItem("pelipesa-theme")==="blue"?"white":(localStorage.getItem("pelipesa-theme")||"white");
 ui.end.addEventListener("click",()=>{if(confirm("Lopetetaanko pelaaminen? Seuraava pelaaja valitsee uuden nimimerkin.")){PelipesaPlayer.end();location.href="../../";}});
-document.body.dataset.theme=(localStorage.getItem("pelipesa-theme")==="blue"?"white":(localStorage.getItem("pelipesa-theme")||"white"));
-ui.title.textContent=config.title;ui.kicker.textContent=config.kicker;ui.subtitle.textContent=config.subtitle;ui.mascot.textContent=config.mascot;ui.mascotText.textContent=config.mascotText;
-const TOTAL=10;
-let questions=[],index=0,score=0,correct=0,boardMode="daily",locked=false,finished=false,saved=false,currentQuestion=null;
-const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
-const option=(value,label,icon)=>({value:String(value),label:String(label),icon:icon||""});
-function mathQuestion(){
- const add=Math.random()<.57;let a,b,answer;
- if(add){a=rand(12,68);b=rand(3,Math.min(25,99-a));answer=a+b;}
- else{a=rand(25,95);b=rand(3,Math.min(30,a));answer=a-b;}
- const vals=new Set([answer]);while(vals.size<4){let n=answer+rand(-12,12);if(n>=0&&n<=100&&n!==answer)vals.add(n);}
- return{prompt:"Paljonko on "+a+" "+(add?"+":"−")+" "+b+"?",visual:"🚀",visualLabel:"Auta rakettia laskemalla!",answer:String(answer),options:shuffle([...vals].map(n=>option(n,n))),explain:a+" "+(add?"+":"−")+" "+b+" = "+answer+"."};
+const W=900,H=480,keys={left:false,right:false,up:false,down:false};
+let mode="ready",score=0,lives=3,task=1,boardMode="daily",last=0,raf=0,challengeAnswer=0,gameSaved=false,items=[],wordList=[],wordIndex=0,letterProgress=0,letterSpawn=0,playerObj={},hazardX=430,conveyorItem=null,conveyorItems=[],conveyorIndex=0,conveyorSpeed=110,safariAnimals=[],safariIndex=0,safariTarget=null,hitCooldown=0,mathLevel=1;
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=rand(0,i);[x[i],x[j]]=[x[j],x[i]];}return x;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function roundRect(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.stroke()}}
+function text(s,x,y,size=20,color="#24344a",weight="700"){ctx.fillStyle=color;ctx.font=weight+" "+size+"px 'DM Sans',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(s),x,y)}
+function emoji(s,x,y,size=40){ctx.font=size+"px 'Apple Color Emoji','Segoe UI Emoji',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(s,x,y)}
+function stats(){ui.score.textContent=score;ui.task.textContent=type==="math"?"Taso "+task:type==="finnish"?"Sana "+task+"/5":type==="environment"?(conveyorIndex+1)+"/12":"Eläin "+task+"/8";ui.lives.textContent="❤️".repeat(Math.max(0,lives))+"♡".repeat(Math.max(0,3-lives));}
+function status(s){ui.status.textContent=s}
+function finish(){if(mode==="over")return;mode="over";ui.start.disabled=false;ui.start.textContent="Pelaa uudelleen";ui.pause.disabled=true;ui.pause.textContent="Tauko";ui.math.hidden=true;Object.keys(keys).forEach(k=>keys[k]=false);status((lives>0?"Hienosti pelattu! ":"Peli päättyi. ")+"Sait "+score+" pistettä.");saveScore();}
+function loseLife(msg){lives--;stats();status(msg+" Sydämiä jäljellä: "+lives+".");if(lives<=0)finish();}
+function saveScore(){if(gameSaved)return;gameSaved=true;ui.start.disabled=false;fetch("/api/scores",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({game:cfg.id,nickname:player,score})}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error||"Tulosta ei voitu tallentaa.");status("Tulos tallennettu! "+score+" pistettä. Päivän paras: "+d.best.score+" p.");loadBoard();}).catch(e=>status("Pisteet: "+score+". Tallennus epäonnistui: "+e.message));}
+function start(){score=0;lives=3;task=1;gameSaved=false;mode="playing";ui.start.disabled=true;ui.start.textContent="Peli käynnissä";ui.pause.disabled=false;ui.pause.textContent="Tauko";ui.math.hidden=true;ui.bins.hidden=type!=="environment";stats();Object.keys(keys).forEach(k=>keys[k]=false);
+ if(type==="math")initMath();if(type==="finnish")initFinnish();if(type==="environment")initEnvironment();if(type==="english")initEnglish();status(cfg.help);draw();}
+function pause(){if(mode==="playing"){mode="paused";ui.pause.textContent="Jatka";status("Peli tauolla.");Object.keys(keys).forEach(k=>keys[k]=false)}else if(mode==="paused"){mode="playing";ui.pause.textContent="Tauko";status(cfg.help)}}
+ui.start.addEventListener("click",start);ui.pause.addEventListener("click",pause);
+document.querySelectorAll("[data-board]").forEach(b=>b.addEventListener("click",()=>{boardMode=b.dataset.board;document.querySelectorAll("[data-board]").forEach(x=>x.classList.toggle("active",x===b));loadBoard()}));
+async function loadBoard(){try{const r=await fetch("/api/scores?game="+encodeURIComponent(cfg.id),{cache:"no-store"}),d=await r.json();if(!r.ok)throw Error(d.error||"Tulostaulua ei saatu ladattua.");ui.boardDate.textContent="Päivä "+d.day+" · Suomen aikaa";const rows=boardMode==="daily"?d.daily:d.alltime;ui.board.innerHTML=rows.length?rows.map((x,i)=>'<li><span class="leader-name">'+PelipesaPlayer.escapeHtml(x.nickname)+'</span><span class="leader-points">'+Number(x.score).toLocaleString("fi-FI")+' p</span></li>').join(""):"<li>Ei ennätyksiä vielä. Ole ensimmäinen!</li>";}catch(e){ui.boardDate.textContent=e.message;ui.board.innerHTML="<li>Ennätyksiä ei voitu ladata.</li>";}}
+function drawBackdrop(top,bottom){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+function drawOverlay(title,sub){ctx.fillStyle="#142238b8";ctx.fillRect(0,0,W,H);roundRect(220,165,460,145,22,"#fff");text(title,450,215,30,"#172033","800");text(sub,450,264,16,"#526176","600")}
+function draw(){ctx.clearRect(0,0,W,H);if(type==="math")drawMath();if(type==="finnish")drawFinnish();if(type==="environment")drawEnvironment();if(type==="english")drawEnglish();if(mode==="ready")drawOverlay("Valmiina seikkailuun?","Paina Aloita peli ja lähde mukaan!");if(mode==="paused")drawOverlay("TAUKO","Paina Jatka jatkaaksesi.");if(mode==="over")drawOverlay("Peli päättyi!","Sait "+score+" pistettä · Aloita uusi kierros");}
+function initMath(){mathLevel=1;playerObj={x:55,y:370,vx:0,vy:0,w:34,h:42,ground:true};hazardX=430;challengeAnswer=0;mathGate=false;mathStar=false;makeMathLayout();}
+let mathGate=false,mathStar=false,mathPlatforms=[];
+function makeMathLayout(){mathPlatforms=[{x:190,y:355,w:145},{x:390,y:315,w:145},{x:595,y:355,w:135}];playerObj.x=55;playerObj.y=370;playerObj.vy=0;mathGate=false;mathStar=false;}
+function drawMath(){drawBackdrop("#172b52","#78b8cf");for(let i=0;i<36;i++){const x=(i*137+31)%W,y=(i*71+19)%330;ctx.fillStyle="#ffffffaa";ctx.fillRect(x,y,3,3)}emoji("🌙",805,75,60);emoji("🪐",135,85,52);ctx.fillStyle="#263b59";ctx.fillRect(0,420,W,60);ctx.fillStyle="#58a66e";ctx.fillRect(0,410,W,12);
+ mathPlatforms.forEach(p=>{roundRect(p.x,p.y,p.w,17,7,"#428b85","#e5ffdf");ctx.fillStyle="#9fdb9b";ctx.fillRect(p.x+8,p.y+3,p.w-16,4)});
+ // obstacle patrols along floor
+ roundRect(hazardX,375,48,35,12,"#ed6a65","#8f343d");text("☄️",hazardX+24,390,24);
+ if(!mathStar){emoji("⭐",700,370,38);text("TÄHTI",700,332,12,"#fff","800")}else{emoji(mathGate?"✨":"🔒",820,370,38)}
+ roundRect(840,335,28,85,8,mathGate?"#8ae6a3":"#7d8ba5","#fff");emoji(mathGate?"🚪":"🔒",854,320,26);
+ emoji("🧑‍🚀",playerObj.x+17,playerObj.y+17,39);text("TASO "+mathLevel,82,34,17,"#fff","800");
 }
-function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
-const spelling=[
- ["🐱","kissa","kisa","kisssa"],["🌼","kukka","kuka","kukkaa"],["⚽","pallo","palo","palllo"],["💡","lamppu","lampu","lampppu"],["🧸","nalle","nale","nallee"],["🎂","kakku","kaku","kakkuu"],["🎩","hattu","hatu","hattuu"],["🧦","sukka","suka","sukkka"],["🍅","tomaatti","tomati","tomatti"],["🍌","banaani","banani","banaanni"],["🐶","koira","koirra","koiraa"],["🚪","ovi","ovvi","ovii"],["🪑","tuoli","tuolli","tuolii"],["🍎","omena","ommena","omenna"],["🚌","bussi","busi","bussii"],["🦋","perhonen","perhonnen","perhoonen"]
-];
-function finnishQuestion(item){
- const wrongs=shuffle([item[2],item[3]]).slice(0,2);
- return{prompt:"Valitse kuvan sanan oikea kirjoitusasu.",visual:item[0],visualLabel:"Mikä sana sopii kuvaan?",answer:item[1],options:shuffle([option(item[1],item[1]),option(wrongs[0],wrongs[0]),option(wrongs[1],wrongs[1])]),explain:"Oikea kirjoitusasu on "+item[1]+"."};
+function askMath(){const add=Math.random()<.58;let a,b;if(mathLevel<=2){a=rand(2,20);b=rand(1,20)}else{a=rand(15,75);b=rand(3,Math.min(24,add?99-a:a))}if(!add&&b>a)[a,b]=[b,a];challengeAnswer=add?a+b:a-b;ui.mathQ.textContent="Paljonko on "+a+" "+(add?"+":"−")+" "+b+"?";ui.mathA.value="";ui.mathFeedback.textContent="";ui.math.hidden=false;mode="question";status("Tähti löytyi! Ratkaise lasku avataksesi reitin.");setTimeout(()=>ui.mathA.focus(),50)}
+ui.mathForm.addEventListener("submit",e=>{e.preventDefault();if(mode!=="question")return;const val=Number(ui.mathA.value);if(!Number.isFinite(val))return;if(val===challengeAnswer){score+=30;stats();mathStar=true;mathGate=true;ui.math.hidden=true;mode="playing";playerObj.x=Math.max(playerObj.x,715);status("Oikein! +30 pistettä. Hyppää portista seuraavalle tasolle!");}else{ui.mathFeedback.textContent="Melkein! Laske uudelleen ja yritä vielä.";ui.mathA.select();}});
+function updateMath(dt){const p=playerObj;const left=keys.left,right=keys.right,jump=keys.up;const oldBottom=p.y+p.h;p.vx=(right?230:0)-(left?230:0);p.x=clamp(p.x+p.vx*dt,0,W-p.w);if(jump&&p.ground){p.vy=-485;p.ground=false;}p.vy+=1120*dt;p.y+=p.vy*dt;p.ground=false;
+ if(p.y+p.h>=420){p.y=420-p.h;p.vy=0;p.ground=true;}
+ mathPlatforms.forEach(pl=>{if(oldBottom<=pl.y+8&&p.y+p.h>=pl.y&&p.x+p.w>pl.x&&p.x<pl.x+pl.w&&p.vy>=0){p.y=pl.y-p.h;p.vy=0;p.ground=true;}});
+ hazardX=430+Math.sin(performance.now()/650)*120;
+ if(p.x+p.w>hazardX&&p.x<hazardX+48&&p.y+p.h>375&&p.y<410){loseLife("Avaruuskivi osui!");p.x=55;p.y=370;p.vy=0;}
+ if(!mathStar&&p.x>650){askMath();}
+ if(mathGate&&p.x>850){mathLevel++;task=mathLevel;stats();if(mathLevel>5){finish();return;}makeMathLayout();status("Taso "+mathLevel+" alkaa. Kerää seuraava tähti!");}
+ if(p.y>H){loseLife("Putosit radalta!");p.x=55;p.y=370;p.vy=0;}
 }
-const bins=[
- option("bio","Biojäte","🍌"),option("paper","Paperi","🗞️"),option("carton","Kartonki","📦"),option("glass","Lasi","🫙"),option("metal","Metalli","🥫"),option("plastic","Muovi","🧴")
-];
-const waste=[
- ["🍌","Banaaninkuori","bio"],["🗞️","Sanomalehti","paper"],["🥛","Tyhjä maitotölkki","carton"],["🫙","Tyhjä lasipurkki","glass"],["🥫","Tyhjä säilyketölkki","metal"],["🧴","Tyhjä muovinen pesuainepullo","plastic"],["☕","Kahvinporot","bio"],["✉️","Paperikirje","paper"],["📦","Pahvinen muropaketti","carton"],["🥡","Puhdas metallifolio","metal"],["🥣","Tyhjä jogurttipurkki","plastic"],["🍏","Omenan kara ja kuori","bio"]
-];
-function environmentQuestion(item){return{prompt:"Mihin tämä lajitellaan?",visual:item[0],visualLabel:item[1],answer:item[2],options:shuffle(bins),explain:item[1]+" lajitellaan "+bins.find(b=>b.value===item[2]).label.toLowerCase()+"astiaan."};}
-const animals=[
- ["🐶","koira","dog"],["🐱","kissa","cat"],["🐦","lintu","bird"],["🐟","kala","fish"],["🐴","hevonen","horse"],["🐮","lehmä","cow"],["🐰","kani","rabbit"],["🐻","karhu","bear"],["🦊","kettu","fox"],["🐭","hiiri","mouse"],["🐸","sammakko","frog"],["🦆","ankka","duck"],["🐷","sika","pig"],["🐑","lammas","sheep"],["🐢","kilpikonna","turtle"],["🦁","leijona","lion"]
-];
-function englishQuestion(item){
- const distractors=shuffle(animals.filter(a=>a[2]!==item[2])).slice(0,2);
- return{prompt:"Mikä on sanan \""+item[1]+"\" englanninkielinen vastine?",visual:item[0],visualLabel:item[1],answer:item[2],options:shuffle([option(item[2],item[2]),...distractors.map(a=>option(a[2],a[2]))]),explain:item[1]+" on englanniksi "+item[2]+"."};
-}
-function makeQuestions(){
- if(type==="math")return Array.from({length:TOTAL},mathQuestion);
- if(type==="finnish")return shuffle(spelling).slice(0,TOTAL).map(finnishQuestion);
- if(type==="environment")return shuffle(waste).slice(0,TOTAL).map(environmentQuestion);
- return shuffle(animals).slice(0,TOTAL).map(englishQuestion);
-}
-function updateStats(){
- ui.score.textContent=score;ui.correct.textContent=correct;ui.progress.style.width=(index/TOTAL*100)+"%";ui.progressText.textContent=Math.min(index+1,TOTAL)+" / "+TOTAL;
-}
-function renderQuestion(){
- currentQuestion=questions[index];locked=false;
- ui.qNumber.textContent="KYSYMYS "+(index+1)+" / "+TOTAL;
- ui.qText.textContent=currentQuestion.prompt;ui.visual.textContent=currentQuestion.visual;ui.visualLabel.textContent=currentQuestion.visualLabel;
- ui.answers.hidden=false;ui.answers.innerHTML=currentQuestion.options.map((o,i)=>'<button class="answer-choice" type="button" data-answer="'+escapeHtml(o.value)+'">'+(o.icon?'<span class="choice-icon">'+o.icon+'</span>':'')+'<span>'+escapeHtml(o.label)+'</span></button>').join("");
- ui.feedback.className="feedback";ui.feedback.textContent="Valitse oikea vastaus. Jokaisesta oikeasta vastauksesta saat 10 pistettä.";
- ui.answers.querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>answer(button.dataset.answer,button)));
- updateStats();
-}
-function answer(value,button){
- if(locked||finished)return;locked=true;
- const good=value===currentQuestion.answer;
- ui.answers.querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.dataset.answer===currentQuestion.answer)b.classList.add("correct");});
- if(good){score+=10;correct++;ui.feedback.className="feedback good";ui.feedback.textContent="Hienosti! ⭐ "+currentQuestion.explain;}
- else{button.classList.add("wrong");ui.feedback.className="feedback try";ui.feedback.textContent="Hyvä yritys! Oikea vastaus: "+currentQuestion.options.find(o=>o.value===currentQuestion.answer).label+". "+currentQuestion.explain;}
- index++;ui.progress.style.width=(index/TOTAL*100)+"%";ui.progressText.textContent=index+" / "+TOTAL;ui.score.textContent=score;ui.correct.textContent=correct;
- window.setTimeout(()=>{if(index>=TOTAL)finishRound();else renderQuestion();},1050);
-}
-function finishRound(){
- finished=true;ui.qNumber.textContent="KIERROS VALMIS";ui.qText.textContent="Mahtavaa työtä!";ui.visual.textContent="🏆";ui.visualLabel.textContent="Sait "+score+" pistettä!";
- ui.answers.hidden=true;ui.feedback.className="feedback good";ui.feedback.textContent="Vastasit oikein "+correct+" / "+TOTAL+" kysymykseen. "+(correct===TOTAL?"Täydellinen kierros!":"Harjoittelemalla opit koko ajan lisää!");
- ui.replay.hidden=false;saveScore();
-}
-async function saveScore(){
- if(saved||score===0){ui.saveStatus.textContent=score===0?"Kierros valmis! Saat pisteitä seuraavalla onnistuneella vastauksella.":ui.saveStatus.textContent;return;}
- ui.retry.hidden=true;ui.saveStatus.textContent="Tallennetaan ennätystä…";
- try{
-  const response=await fetch("/api/scores",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({game:config.id,nickname:player,score:score})});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"Tulosta ei voitu tallentaa.");
-  saved=true;ui.saveStatus.textContent="Tulos tallennettu! Päivän paras tuloksesi: "+Number(data.best.score).toLocaleString("fi-FI")+" pistettä.";
-  loadBoard();
- }catch(e){ui.saveStatus.textContent="Tulos ei tallentunut: "+e.message;ui.retry.hidden=false;}
-}
-async function loadBoard(){
- try{
-  const response=await fetch("/api/scores?game="+encodeURIComponent(config.id),{cache:"no-store"});
-  const data=await response.json();if(!response.ok)throw new Error(data.error||"Ennätyksiä ei saatu ladattua.");
-  ui.boardDate.textContent="Päivä "+data.day+" · Suomen aikaa";
-  const list=boardMode==="daily"?data.daily:data.alltime;
-  ui.board.innerHTML=list&&list.length?list.map(row=>'<li><span class="leader-name">'+escapeHtml(row.nickname)+'</span><span class="leader-points">'+Number(row.score).toLocaleString("fi-FI")+' p</span></li>').join(""):"<li>Ei ennätyksiä vielä. Ole ensimmäinen!</li>";
- }catch(e){ui.boardDate.textContent=e.message;ui.board.innerHTML="<li>Ennätyksiä ei voitu ladata.</li>";}
-}
-document.querySelectorAll("[data-board]").forEach(button=>button.addEventListener("click",()=>{boardMode=button.dataset.board;document.querySelectorAll("[data-board]").forEach(b=>b.classList.toggle("active",b===button));loadBoard();}));
-ui.replay.addEventListener("click",startRound);ui.retry.addEventListener("click",saveScore);
-function startRound(){
- questions=makeQuestions();index=0;score=0;correct=0;locked=false;finished=false;saved=false;
- ui.replay.hidden=true;ui.retry.hidden=true;ui.saveStatus.textContent="";ui.progress.style.width="0%";ui.answers.hidden=false;renderQuestion();
-}
-loadBoard();startRound();
+function initFinnish(){wordList=shuffle([{e:"🐱",w:"KISSA"},{e:"🌼",w:"KUKKA"},{e:"⚽",w:"PALLO"},{e:"💡",w:"LAMPPU"},{e:"🧸",w:"NALLE"},{e:"🎂",w:"KAKKU"},{e:"🎩",w:"HATTU"},{e:"🧦",w:"SUKKA"},{e:"🍅",w:"TOMAATTI"},{e:"🍌",w:"BANAANI"},{e:"🚌",w:"BUSSI"},{e:"🦋",w:"PERHONEN"},{e:"🐰",w:"PUPU"},{e:"🍓",w:"MANSIKKA"}]).slice(0,5);wordIndex=0;letterProgress=0;letterSpawn=0;items=[];playerObj={x:450};nextWord();}
+function nextWord(){if(wordIndex>=wordList.length){finish();return;}const w=wordList[wordIndex];ui.targetLabel.textContent="KIRJOITA SANA";ui.target.textContent=w.e+"  "+w.w.split("").map((c,i)=>i<letterProgress?c:"_").join(" ");task=wordIndex+1;stats();status("Kerää sanan seuraava kirjain: "+w.w[letterProgress]);}
+function drawFinnish(){drawBackdrop("#b8e3f0","#e7f6d5");ctx.fillStyle="#b9ddab";ctx.fillRect(0,395,W,85);for(let i=0;i<8;i++){emoji("🌳",i*130+45,75+(i%3)*15,45)}roundRect(0,400,W,24,10,"#b27b46");roundRect(playerObj.x-48,375,96,35,14,"#d98d49","#87522e");roundRect(playerObj.x-38,367,76,15,7,"#f8d49b");emoji("🦉",playerObj.x,354,37);items.forEach(o=>{roundRect(o.x-24,o.y-23,48,45,11,o.letter===wordList[wordIndex]?.w[letterProgress]?"#fef3c7":"#e6e9f2","#8994a5");text(o.letter,o.x,o.y,24,"#26344a","900")});}
+function updateFinnish(dt){if(keys.left)playerObj.x-=270*dt;if(keys.right)playerObj.x+=270*dt;playerObj.x=clamp(playerObj.x,45,855);letterSpawn-=dt;if(letterSpawn<=0){const target=wordList[wordIndex].w[letterProgress];const letters="AEIKLMNOPRSTU";const letter=Math.random()<.48?target:letters[rand(0,letters.length-1)];items.push({x:rand(45,855),y:-20,letter,speed:115+wordIndex*12});letterSpawn=.72+Math.random()*.42;}
+ items.forEach(o=>o.y+=o.speed*dt);for(let i=items.length-1;i>=0;i--){const o=items[i];if(o.y>345&&o.y<405&&Math.abs(o.x-playerObj.x)<49){items.splice(i,1);const expected=wordList[wordIndex].w[letterProgress];if(o.letter===expected){score+=10;letterProgress++;stats();if(letterProgress>=wordList[wordIndex].w.length){score+=30;wordIndex++;letterProgress=0;items=[];stats();nextWord();if(wordIndex>=wordList.length)return;}else nextWord();}else loseLife("Kirjain "+o.letter+" ei ole seuraava. Etsi kirjain "+expected+".");}else if(o.y>H+20)items.splice(i,1);}}
+const wasteTypes=[["🍌","Banaaninkuori","bio"],["🍎","Omenan kara","bio"],["☕","Kahvinporot","bio"],["🗞️","Sanomalehti","paper"],["✉️","Kirjekuori","paper"],["📦","Pahvilaatikko","carton"],["🥛","Maitotölkki","carton"],["🫙","Lasipurkki","glass"],["🍾","Lasipullo","glass"],["🥫","Säilyketölkki","metal"],["🍽️","Puhdas alumiinivuoka","metal"],["🧴","Muovipullo","plastic"],["🥡","Muovirasia","plastic"],["🧃","Mehutölkki","carton"],["🥬","Salaatin jämät","bio"],["🧻","Paperinen talouspaperi","paper"]];
+const binDefs=[["bio","Biojäte","🍌"],["paper","Paperi","🗞️"],["carton","Kartonki","📦"],["glass","Lasi","🫙"],["metal","Metalli","🥫"],["plastic","Muovi","🧴"]];
+function initEnvironment(){conveyorItems=shuffle(wasteTypes).slice(0,12);conveyorIndex=0;conveyorSpeed=112;conveyorItem=null;spawnWaste();ui.bins.innerHTML=binDefs.map((b,i)=>'<button type="button" data-bin="'+b[0]+'"><span>'+b[2]+'</span>'+b[1]+' <small>('+(i+1)+')</small></button>').join("");ui.bins.querySelectorAll("[data-bin]").forEach(b=>b.addEventListener("click",()=>sortWaste(b.dataset.bin)));stats();}
+function spawnWaste(){if(conveyorIndex>=conveyorItems.length){finish();return;}const item=conveyorItems[conveyorIndex];conveyorItem={e:item[0],name:item[1],bin:item[2],x:75};ui.targetLabel.textContent="LAJITTELE TÄMÄ";ui.target.textContent=item[0]+"  "+item[1];}
+function sortWaste(bin){if(mode!=="playing"||!conveyorItem)return;if(conveyorItem.x<430){status("Odota! Tavara ei ole vielä lajittelualueella.");return;}if(bin===conveyorItem.bin){score+=20;status("Oikein lajiteltu! +20 pistettä.");}else{score=Math.max(0,score-5);loseLife("Tämä kuuluu astiaan: "+binDefs.find(x=>x[0]===conveyorItem.bin)[1]+".");}conveyorIndex++;conveyorSpeed=112+Math.floor(conveyorIndex/4)*24;stats();spawnWaste();}
+function drawEnvironment(){drawBackdrop("#bfe9d6","#e5f4c7");ctx.fillStyle="#a4cf9f";ctx.fillRect(0,350,W,130);roundRect(35,210,830,85,23,"#8d9297","#606a70");for(let x=45;x<860;x+=48){ctx.fillStyle="#c1c6c9";ctx.fillRect(x,220,25,65);ctx.fillStyle="#7d8388";ctx.fillRect(x+5,225,5,55);}ctx.fillStyle="#f1c96a";ctx.fillRect(450,183,290,5);text("LAJITTELUALUE",595,164,14,"#5b573d","900");if(conveyorItem){emoji(conveyorItem.e,conveyorItem.x,250,53);roundRect(conveyorItem.x-44,286,88,7,4,"#fff");}binDefs.forEach((b,i)=>{const x=85+i*145;roundRect(x-42,360,84,89,12,["#5b9e62","#6c9bb6","#d1a96c","#76b3c2","#929ca6","#cf9ab7"][i],"#ffffff");roundRect(x-35,353,70,15,6,"#e8eff0");emoji(b[2],x,393,30);text(b[1],x,432,12,"#fff","900");text(String(i+1),x,461,11,"#334155","800")});emoji("🦔",850,115,58);text(conveyorItem?conveyorItem.name:"Hienoa!",450,45,19,"#355c4b","900");}
+function updateEnvironment(dt){if(!conveyorItem)return;conveyorItem.x+=conveyorSpeed*dt;if(conveyorItem.x>825){loseLife("Tavara luiskahti ohi! Yritä olla nopeampi.");conveyorIndex++;spawnWaste();}}
+const animals=[["🐶","DOG"],["🐱","CAT"],["🐦","BIRD"],["🐟","FISH"],["🐴","HORSE"],["🐮","COW"],["🐰","RABBIT"],["🐻","BEAR"],["🦊","FOX"],["🐭","MOUSE"],["🐸","FROG"],["🦆","DUCK"],["🐷","PIG"],["🐑","SHEEP"],["🐢","TURTLE"],["🦁","LION"]];
+const animalSpots=[[130,120],[340,110],[565,125],[770,150],[180,335],[405,340],[650,345],[800,390]];
+function initEnglish(){safariIndex=0;playerObj={x:70,y:430};makeSafariTask();}
+function makeSafariTask(){if(safariIndex>=8){finish();return;}const target=animals[rand(0,animals.length-1)],others=shuffle(animals.filter(a=>a[1]!==target[1])).slice(0,5);safariAnimals=shuffle([target,...others]).map((a,i)=>({emoji:a[0],word:a[1],x:animalSpots[i][0],y:animalSpots[i][1],target:a[1]===target[1]}));safariTarget=target;playerObj.x=70;playerObj.y=430;ui.targetLabel.textContent="ETSITTÄVÄ ELÄIN";ui.target.textContent=target[1];task=safariIndex+1;stats();status("Etsi viidakosta eläin: "+target[1]+".");}
+function drawEnglish(){drawBackdrop("#bce7c9","#e3eebc");ctx.fillStyle="#a2d28f";ctx.fillRect(0,0,W,H);for(let y=0;y<4;y++)for(let x=0;x<8;x++){const tx=x*125+60+(y%2)*30,ty=y*112+40;emoji((x+y)%3===0?"🌴":"🌳",tx,ty,48)}roundRect(0,220,W,45,20,"#7dc5c7aa");for(let i=0;i<8;i++){const px=animalSpots[i][0],py=animalSpots[i][1];if(i<4)roundRect(px-35,py+22,70,8,4,"#8cba72");}safariAnimals.forEach(a=>{roundRect(a.x-31,a.y-32,62,62,17,"#fff8","#ffffffaa");emoji(a.emoji,a.x,a.y,39)});emoji("🧭",42,37,29);emoji("🧒",playerObj.x,playerObj.y,40);text("FIND THE "+(safariTarget?safariTarget[1]:"ANIMAL")+"!",450,455,16,"#31543a","900");}
+function updateEnglish(dt){if(hitCooldown>0)hitCooldown-=dt;const speed=205;let dx=(keys.right?1:0)-(keys.left?1:0),dy=(keys.down?1:0)-(keys.up?1:0);if(dx&&dy){dx*=.707;dy*=.707;}playerObj.x=clamp(playerObj.x+dx*speed*dt,35,865);playerObj.y=clamp(playerObj.y+dy*speed*dt,55,430);if(hitCooldown<=0){for(const a of safariAnimals){if(Math.hypot(playerObj.x-a.x,playerObj.y-a.y)<46){if(a.target){score+=25;safariIndex++;stats();hitCooldown=.8;makeSafariTask();}else{loseLife("Löysit "+a.word+"-eläimen. Etsi sana "+safariTarget[1]+".");hitCooldown=1.2;playerObj.x=70;playerObj.y=430;}break;}}}}
+function update(dt){if(mode!=="playing")return;if(type==="math")updateMath(dt);if(type==="finnish")updateFinnish(dt);if(type==="environment")updateEnvironment(dt);if(type==="english")updateEnglish(dt);stats();}
+function loop(ts){const dt=Math.min(.035,(ts-last)/1000||0);last=ts;update(dt);draw();raf=requestAnimationFrame(loop);}
+function keyName(k){const s=k.toLowerCase();return ({arrowleft:"left",a:"left",arrowright:"right",d:"right",arrowup:"up",w:"up",arrowdown:"down",s:"down"})[s];}
+document.addEventListener("keydown",e=>{const t=e.target;if(t instanceof HTMLElement&&(t.isContentEditable||["INPUT","TEXTAREA","SELECT"].includes(t.tagName)))return;const d=keyName(e.key);if(d){keys[d]=true;e.preventDefault();}if((e.code==="Space"||e.key===" ")&&type==="math"){keys.up=true;e.preventDefault();}if(type==="environment"&&/^[1-6]$/.test(e.key))sortWaste(binDefs[Number(e.key)-1][0]);if(e.key==="Escape"&&mode==="playing")pause();});
+document.addEventListener("keyup",e=>{const d=keyName(e.key);if(d)keys[d]=false;if(e.code==="Space"||e.key===" ")keys.up=false;});
+document.querySelectorAll("[data-dir]").forEach(b=>{const d=b.dataset.dir;b.addEventListener("pointerdown",e=>{e.preventDefault();keys[d]=true;if(d==="up"&&type==="math")keys.up=true;});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[d]=false));});
+if(type==="english"){const speak=document.createElement("button");speak.type="button";speak.className="speak-word";speak.textContent="🔊 Kuuntele sana";speak.addEventListener("click",()=>{if("speechSynthesis"in window){const u=new SpeechSynthesisUtterance(safariTarget?safariTarget[1].toLowerCase():"");u.lang="en-GB";speechSynthesis.cancel();speechSynthesis.speak(u);}else status("Äänentoisto ei ole tällä selaimella käytettävissä.");});ui.target.parentElement.appendChild(speak);}
+loadBoard();stats();draw();raf=requestAnimationFrame(loop);
 })();
