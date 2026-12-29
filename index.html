@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522"><meta name="description" content="Oma pelikirjasto – selaimessa pelattavia pelejä.">
+  <title>Pelikirjasto</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">▶</span><span>PELIPESÄ</span></a><span class="top-note">OMA PELIKIRJASTO</span></header>
+  <main class="shell">
+    <section class="hero"><div class="eyebrow">TERVETULOA PELIKIRJASTOON</div><h1>Valitse peli.<br><span>Paina pelaamaan.</span></h1><p>Kaikki omat selainpelit yhdessä paikassa. Toimii tietokoneella, tabletilla ja puhelimella.</p>
+      <div class="hero-stats"><div><strong id="game-count">1</strong><small>PELIÄ</small></div><div><strong>100%</strong><small>SELAIMESSA</small></div><div><strong>24/7</strong><small>PELATTAVISSA</small></div></div>
+    </section>
+    <section class="library"><div class="section-head"><div><div class="eyebrow">KOKOELMA</div><h2>Pelisi</h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Etsi pelejä…" aria-label="Etsi pelejä"></label></div>
+      <div class="filters" id="filters"><button class="filter active" data-category="Kaikki">Kaikki</button><button class="filter" data-category="Arcade">Arcade</button><button class="filter" data-category="Pulmapelit">Pulmapelit</button><button class="filter" data-category="Toiminta">Toiminta</button><button class="filter" data-category="Strategia">Strategia</button></div>
+      <div class="grid" id="games"></div><p class="empty" id="empty" hidden>Hakua vastaavia pelejä ei löytynyt.</p>
+    </section>
+    <footer><span>PELIPESÄ</span><span>Uusia pelejä lisätään kokoelmaan vähitellen.</span></footer>
+  </main>
+  <script src="games.js"></script><script src="app.js"></script>
+</body></html>
