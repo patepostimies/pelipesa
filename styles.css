@@ -18,3 +18,6 @@ body[data-theme] .game-art:after{background:linear-gradient(transparent 65%,var(
 body[data-theme] .end-session{background:var(--surface-solid);color:var(--text);border-color:var(--line)}
 body[data-theme] .admin-menu-panel a{color:var(--text)}
 .theme-picker{border-top:1px solid var(--line);margin-top:6px;padding:9px 5px 3px;display:grid;gap:3px}.theme-title{padding:3px 7px 6px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.theme-picker button{border:0;background:transparent;color:var(--text);text-align:left;padding:8px 9px;border-radius:7px;font:500 12px 'DM Sans';cursor:pointer}.theme-picker button:hover,.theme-picker button.selected{background:var(--panel);color:var(--accent)}.theme-picker button.selected:after{content:'✓';float:right;font-weight:800}
+
+/* Sivuston yhteinen klikattava tekstilogon sijaan kuvalogo */
+.brand-logo{display:flex;align-items:center;justify-content:flex-start;gap:0;letter-spacing:0;flex:0 1 auto;min-width:0;height:64px}.brand-logo img{display:block;width:220px;height:58px;max-width:min(42vw,220px);object-fit:contain;object-position:left center}.topbar{gap:16px}.admin{margin-top:32px}@media(max-width:520px){.brand-logo{height:56px}.brand-logo img{width:170px;max-width:42vw;height:50px}}
