@@ -44,7 +44,7 @@ const waste=[
 ];
 function environmentQuestion(item){return{prompt:"Mihin tämä lajitellaan?",visual:item[0],visualLabel:item[1],answer:item[2],options:shuffle(bins),explain:item[1]+" kuuluu "+bins.find(b=>b.value===item[2]).label.toLowerCase()+"astiaan."};}
 const animals=[
- ["🐶","koira","dog"],["🐱","kissa","cat"],["🐦","lintu","bird"],["🐟","kala","fish"],["🐴","hevonen","horse"],["🐮","lehmä","cow"],["🐰","jänis","rabbit"],["🐻","karhu","bear"],["🦊","kettu","fox"],["🐭","hiiri","mouse"],["🐸","sammakko","frog"],["🦆","ankka","duck"],["🐷","sika","pig"],["🐑","lammas","sheep"],["🐢","kilpikonna","turtle"],["🦁","leijona","lion"]
+ ["🐶","koira","dog"],["🐱","kissa","cat"],["🐦","lintu","bird"],["🐟","kala","fish"],["🐴","hevonen","horse"],["🐮","lehmä","cow"],["🐰","kani","rabbit"],["🐻","karhu","bear"],["🦊","kettu","fox"],["🐭","hiiri","mouse"],["🐸","sammakko","frog"],["🦆","ankka","duck"],["🐷","sika","pig"],["🐑","lammas","sheep"],["🐢","kilpikonna","turtle"],["🦁","leijona","lion"]
 ];
 function englishQuestion(item){
  const distractors=shuffle(animals.filter(a=>a[2]!==item[2])).slice(0,2);
