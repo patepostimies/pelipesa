@@ -61,3 +61,36 @@ body[data-theme="white"] .admin .field,body[data-theme="white"] .admin select,bo
 body[data-theme="white"] .admin .btn,body[data-theme="pink"] .admin .btn,body[data-theme="green"] .admin .btn{background:var(--accent)!important;color:#26352d!important}
 body[data-theme="white"] .brand-logo img,body[data-theme="pink"] .brand-logo img,body[data-theme="green"] .brand-logo img{filter:url(#logo-bg-key)!important;mix-blend-mode:multiply!important}
 body[data-theme="black"] .brand-logo img{filter:url(#logo-bg-key)!important;mix-blend-mode:screen!important}
+
+/* Dark theme: score and game art use the same neutral button surface */
+body[data-theme="black"] .score,
+body[data-theme="black"] .game-art,
+body[data-theme="black"] .game-art .emoji,
+body[data-theme="black"] .board-wrap,
+body[data-theme="black"] .player-strip,
+body[data-theme="black"] .leader,
+body[data-theme="black"] .leader-tabs button{
+  background:var(--surface-solid)!important;
+  color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+body[data-theme="black"] .score{
+  background:var(--surface-solid)!important;
+  color:var(--text)!important;
+  box-shadow:none!important;
+}
+body[data-theme="black"] .game-art{
+  background:var(--accent)!important;
+}
+body[data-theme="black"] .game-art:after{
+  background:linear-gradient(transparent 65%,var(--accent))!important;
+}
+body[data-theme="black"] .game-art .emoji{
+  background:transparent!important;
+  filter:drop-shadow(0 3px 4px #0005);
+}
+body[data-theme="black"] .leader-tabs button.active{
+  background:var(--accent)!important;color:#111!important;border-color:var(--accent)!important;
+}
+/* Do not key out dark pixels from the transparent logo artwork. */
+.brand-logo img{filter:none!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;background:transparent!important}
