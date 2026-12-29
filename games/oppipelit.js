@@ -30,7 +30,7 @@ function mathQuestion(){
 }
 function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 const spelling=[
- ["🐱","kissa","kisa","kisssa"],["🌼","kukka","kuka","kukkaа"],["⚽","pallo","palo","palllo"],["💡","lamppu","lampu","lamppu"],["🧸","nalle","nale","nallee"],["🎂","kakku","kaku","kakkuu"],["🎩","hattu","hatu","hattuu"],["🧦","sukka","suka","sukkaa"],["🍅","tomaatti","tomati","tomaatti"],["🍌","banaani","banani","banaanni"],["🐶","koira","koirra","koiraa"],["🚪","ovi","ovvi","ovii"],["🪑","tuoli","tuolli","tuoli"],["🍎","omena","ommena","omenna"],["🚌","bussi","busi","bussii"],["🦋","perhonen","perhonnen","perhoonen"]
+ ["🐱","kissa","kisa","kisssa"],["🌼","kukka","kuka","kukkaa"],["⚽","pallo","palo","palllo"],["💡","lamppu","lampu","lampppu"],["🧸","nalle","nale","nallee"],["🎂","kakku","kaku","kakkuu"],["🎩","hattu","hatu","hattuu"],["🧦","sukka","suka","sukkka"],["🍅","tomaatti","tomati","tomatti"],["🍌","banaani","banani","banaanni"],["🐶","koira","koirra","koiraa"],["🚪","ovi","ovvi","ovii"],["🪑","tuoli","tuolli","tuolii"],["🍎","omena","ommena","omenna"],["🚌","bussi","busi","bussii"],["🦋","perhonen","perhonnen","perhoonen"]
 ];
 function finnishQuestion(item){
  const wrongs=shuffle([item[2],item[3]]).slice(0,2);
