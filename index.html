@@ -6,16 +6,17 @@
   <title>Pelikirjasto</title><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">▶</span><span>PELIPESÄ</span></a><span class="top-note">OMA PELIKIRJASTO</span></header>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">▶</span><span>PELIPESÄ</span></a><div class="top-actions"><span class="top-note">OMA PELIKIRJASTO</span><span id="player-label" class="player-label" hidden></span><button id="end-session" class="end-session" hidden>Lopeta pelaaminen</button></div></header>
   <main class="shell">
     <section class="hero"><div class="eyebrow">TERVETULOA PELIKIRJASTOON</div><h1>Valitse peli.<br><span>Paina pelaamaan.</span></h1><p>Kaikki omat selainpelit yhdessä paikassa. Toimii tietokoneella, tabletilla ja puhelimella.</p>
       <div class="hero-stats"><div><strong id="game-count">1</strong><small>PELIÄ</small></div><div><strong>100%</strong><small>SELAIMESSA</small></div><div><strong>24/7</strong><small>PELATTAVISSA</small></div></div>
     </section>
-    <section class="library"><div class="section-head"><div><div class="eyebrow">KOKOELMA</div><h2>Pelisi</h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Etsi pelejä…" aria-label="Etsi pelejä"></label></div>
+    <section id="player-gate" class="player-gate"><h2>Tervetuloa Pelipesään!</h2><p>Valitse nimimerkki aloittaaksesi. Se pysyy käytössä tässä välilehdessä koko pelaamissession ajan.</p><form id="player-form"><label for="player-name">Nimimerkki (2–20 merkkiä)</label><div class="player-entry"><input id="player-name" minlength="2" maxlength="20" required autocomplete="off" placeholder="Kirjoita nimimerkki"><button type="submit">Aloita pelaaminen</button></div><p id="player-error" class="player-error" role="alert"></p></form></section>
+    <section class="library" id="library" hidden><div class="section-head"><div><div class="eyebrow">KOKOELMA</div><h2>Pelisi</h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Etsi pelejä…" aria-label="Etsi pelejä"></label></div>
       <div class="filters" id="filters"><button class="filter active" data-category="Kaikki">Kaikki</button><button class="filter" data-category="Arcade">Arcade</button><button class="filter" data-category="Pulmapelit">Pulmapelit</button><button class="filter" data-category="Toiminta">Toiminta</button><button class="filter" data-category="Strategia">Strategia</button></div>
       <div class="grid" id="games"></div><p class="empty" id="empty" hidden>Hakua vastaavia pelejä ei löytynyt.</p>
     </section>
     <footer><span>PELIPESÄ</span><span>Uusia pelejä lisätään kokoelmaan vähitellen.</span></footer>
   </main>
-  <script src="games.js"></script><script src="app.js"></script>
+  <script src="player.js"></script><script src="games.js"></script><script src="app.js"></script>
 </body></html>
