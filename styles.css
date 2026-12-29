@@ -94,3 +94,9 @@ body[data-theme="black"] .leader-tabs button.active{
 }
 /* Do not key out dark pixels from the transparent logo artwork. */
 .brand-logo img{filter:none!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important;background:transparent!important}
+
+/* Oppimispelien omat kuvitusvärit etusivun pelikorteissa */
+.game-art.math{background:radial-gradient(circle at 50% 42%,#93c5fd,#dbeafe 57%,#bfdbfe)}
+.game-art.finnish{background:radial-gradient(circle at 50% 42%,#fcd34d,#fef3c7 57%,#fbcfe8)}
+.game-art.environment{background:radial-gradient(circle at 50% 42%,#86efac,#dcfce7 57%,#bef264)}
+.game-art.english{background:radial-gradient(circle at 50% 42%,#c4b5fd,#ede9fe 57%,#fbcfe8)}

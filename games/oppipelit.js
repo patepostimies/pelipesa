@@ -42,7 +42,7 @@ const bins=[
 const waste=[
  ["🍌","Banaaninkuori","bio"],["🗞️","Sanomalehti","paper"],["🥛","Tyhjä maitotölkki","carton"],["🫙","Tyhjä lasipurkki","glass"],["🥫","Tyhjä säilyketölkki","metal"],["🧴","Tyhjä muovinen pesuainepullo","plastic"],["☕","Kahvinporot","bio"],["✉️","Paperikirje","paper"],["📦","Pahvinen muropaketti","carton"],["🥡","Puhdas metallifolio","metal"],["🥣","Tyhjä jogurttipurkki","plastic"],["🍏","Omenan kara ja kuori","bio"]
 ];
-function environmentQuestion(item){return{prompt:"Mihin tämä lajitellaan?",visual:item[0],visualLabel:item[1],answer:item[2],options:shuffle(bins),explain:item[1]+" kuuluu "+bins.find(b=>b.value===item[2]).label.toLowerCase()+"astiaan."};}
+function environmentQuestion(item){return{prompt:"Mihin tämä lajitellaan?",visual:item[0],visualLabel:item[1],answer:item[2],options:shuffle(bins),explain:item[1]+" lajitellaan "+bins.find(b=>b.value===item[2]).label.toLowerCase()+"astiaan."};}
 const animals=[
  ["🐶","koira","dog"],["🐱","kissa","cat"],["🐦","lintu","bird"],["🐟","kala","fish"],["🐴","hevonen","horse"],["🐮","lehmä","cow"],["🐰","kani","rabbit"],["🐻","karhu","bear"],["🦊","kettu","fox"],["🐭","hiiri","mouse"],["🐸","sammakko","frog"],["🦆","ankka","duck"],["🐷","sika","pig"],["🐑","lammas","sheep"],["🐢","kilpikonna","turtle"],["🦁","leijona","lion"]
 ];
