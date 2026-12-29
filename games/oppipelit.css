@@ -62,3 +62,7 @@
 .learning-body[data-game="english"]{--hero-a:#c4b5fd;--hero-b:#fbcfe8;--scene-bg:#ede9fe;--scene-ink:#4c1d95}
 @media(max-width:780px){.learning-layout{grid-template-columns:1fr}.learning-hero{grid-template-columns:1fr .45fr;padding:20px}.mascot{width:100px;height:100px;font-size:60px}.learning-wrap{margin-top:18px}}
 @media(max-width:520px){.learning-wrap{padding:0 13px}.learning-hero{grid-template-columns:1fr;padding:20px}.mascot-zone{min-height:80px;justify-content:flex-start}.mascot{width:78px;height:78px;border-radius:23px;font-size:48px}.mascot-spark.one{left:90px;right:auto}.mascot-spark.two{left:48px}.play-panel,.leader-panel{padding:14px}.answers{gap:8px}.answer-choice{min-height:62px;padding:9px;font-size:14px}.object-emoji{font-size:46px}.player-strip{font-size:11px}.player-strip button{padding:7px 8px}}
+
+.mascot-wrap{display:flex;flex-direction:column;align-items:center;gap:9px;position:relative;z-index:1}
+.mascot-caption{max-width:190px;text-align:center;color:#26344a;font-size:12px;font-weight:800;line-height:1.35}
+@media(max-width:520px){.mascot-wrap{flex-direction:row;gap:12px}.mascot-caption{text-align:left}.mascot-zone{justify-content:flex-start}}
