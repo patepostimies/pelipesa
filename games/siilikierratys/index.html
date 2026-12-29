@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522"><meta name="description" content="Siilin kierrätyspuoti – oppimispeli 2. luokalle.">
+<title>Siilin kierrätyspuoti – Laten Pelipesä</title>
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../oppipelit.css">
+</head>
+<body class="learning-body" data-game="environment">
+<header class="topbar"><a class="brand brand-logo" href="/" aria-label="Laten pelit – etusivu"><img src="/laten-pelit-logo-transparent.webp" alt="Laten pelit"></a><span class="top-note">OPPIMISPELI</span></header>
+<main class="learning-wrap">
+<a class="learning-back" href="../../">← Takaisin pelivalikoimaan</a>
+<div class="player-strip"><span>Pelaaja: <strong id="player-name-display"></strong></span><button id="end-session" type="button">Lopeta pelaaminen</button></div>
+<section class="learning-hero">
+<div><div class="learning-kicker" id="game-kicker"></div><h1 id="game-title"></h1><p id="game-subtitle"></p></div>
+<div class="mascot-zone"><span class="mascot-spark one">✨</span><span class="mascot" id="mascot">⭐</span><span class="mascot-spark two">🌟</span></div>
+</section>
+<div class="learning-layout">
+<section class="play-panel">
+<div class="play-top"><span class="round-label" id="progress-text">1 / 10</span><span class="score-pill">⭐ <span id="score">0</span> pistettä</span></div>
+<div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+<div class="question-box">
+<div class="question-number" id="question-number"></div>
+<div class="question-text" id="question-text"></div>
+<div class="question-object"><span class="object-emoji" id="question-visual"></span><span class="object-label" id="visual-label"></span></div>
+</div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+<div class="round-actions"><button id="replay" type="button" hidden>↻ Pelaa uudelleen</button><button id="retry-save" class="retry-save" type="button" hidden>Yritä tuloksen tallennusta uudelleen</button></div>
+<p class="learning-footnote">Oikeasta vastauksesta saa 10 pistettä. Kierroksessa on 10 kysymystä, ja paras päivittäinen tulos jää ennätystaulukkoon.</p>
+<p class="learning-footnote" id="save-status" role="status" aria-live="polite"></p>
+</section>
+<aside class="leader-panel">
+<h2>🏆 Ennätykset</h2><p class="leader-date" id="board-date">Ladataan tuloksia…</p>
+<div class="leader-tabs"><button type="button" class="active" data-board="daily">Tänään</button><button type="button" data-board="alltime">Kaikki ajat</button></div>
+<ol class="leader-list" id="leader-list"><li>Ladataan…</li></ol>
+<p class="leader-note">Yksi päivän paras tulos nimimerkkiä kohden. Päivä vaihtuu keskiyöllä Suomen aikaa.</p>
+</aside>
+</div>
+</main>
+<script src="../../player.js"></script><script src="../oppipelit.js"></script>
+</body></html>
