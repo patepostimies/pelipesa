@@ -40,7 +40,7 @@
 </script>
 <script>
 // Start-painikkeen varmistus: painike toimii myös ennen 3D-moduulin latautumista.
-(()=>{const button=document.getElementById('start');const overlay=document.getElementById('overlay');button.addEventListener('click',()=>{window.__liikenneruuhkaStartRequested=true;button.disabled=true;button.textContent='Ladataan peliä…';});window.addEventListener('error',()=>{overlay.hidden=false;button.disabled=false;button.textContent='Yritä uudelleen';overlay.querySelector('p').textContent='Pelin 3D-moottori ei latautunut oikein. Tarkista verkkoyhteys ja yritä uudelleen.';});})();
+(()=>{const button=document.getElementById('start');const overlay=document.getElementById('overlay');button.addEventListener('click',()=>{window.__liikenneruuhkaStartRequested=true;button.disabled=true;button.textContent='Ladataan peliä…';});window.addEventListener('error',event=>{overlay.hidden=false;button.disabled=false;button.textContent='Yritä uudelleen';const detail=event?.message||'Tuntematon JavaScript- tai grafiikkavirhe';overlay.querySelector('p').textContent='Pelin käynnistys epäonnistui: '+detail+'. Tämä auttaa paikantamaan vian.';});window.addEventListener('unhandledrejection',event=>{overlay.hidden=false;button.disabled=false;button.textContent='Yritä uudelleen';const reason=event?.reason?.message||String(event?.reason||'Tuntematon latausvirhe');overlay.querySelector('p').textContent='Pelin lataus epäonnistui: '+reason;});})();
 </script>
 <script type="module">
 let THREE;
