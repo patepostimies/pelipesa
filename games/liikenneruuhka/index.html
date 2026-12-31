@@ -1,76 +1,93 @@
 <!doctype html>
-<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>Liikenneruuhka – Laten pelit</title><link rel="stylesheet" href="../../styles.css">
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Liikenneruuhka – Laten pelit</title>
+<link rel="stylesheet" href="../../styles.css">
 <style>
-:root{color-scheme:dark}body{margin:0;background:#f7d1dc;color:#f8fafc;font-family:system-ui,sans-serif}.topbar{position:relative;z-index:20;background:#101827}.drive-wrap{max-width:1180px;margin:8px auto;padding:8px}.stage{position:relative;overflow:hidden;border:3px solid #40536c;border-radius:22px;background:#9bc7e8;box-shadow:0 18px 50px #0004}.stage canvas{display:block;width:100%;height:min(72vh,760px);min-height:410px;touch-action:none}.drive-readout{position:absolute;z-index:3;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}.drive-readout span{background:#101827dc;border:1px solid #ffffff66;border-radius:10px;padding:7px 12px;color:#fff;font-weight:900;font-size:14px;white-space:nowrap}.sky-hud{position:absolute;z-index:3;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}.sky-hud>div{width:calc(50% - 5px);padding:7px;background:#101827dc;border:1px solid #ffffff66;border-radius:12px;text-align:center;backdrop-filter:blur(5px)}.sky-hud small{display:block;font-size:11px;font-weight:900;color:#dce7f5}.sky-hud strong{font-size:clamp(17px,3vw,24px)}.sky-question{position:absolute;z-index:3;top:75px;left:50%;transform:translateX(-50%);min-width:210px;padding:8px 18px;background:#f8fafcf5;color:#132033;border-radius:15px;text-align:center;box-shadow:0 6px 24px #0004}.sky-question small{font-size:10px;font-weight:900;letter-spacing:.1em;color:#526174}.sky-question strong{display:block;font-size:clamp(26px,4vw,40px)}.overlay{position:absolute;z-index:6;inset:0;display:grid;place-items:center;padding:18px;background:#08111de8;text-align:center}.overlay[hidden]{display:none}.dialog{max-width:470px;padding:24px;background:#17263a;border:1px solid #53677f;border-radius:20px;box-shadow:0 15px 50px #0009}.dialog h2{margin:0 0 8px}.dialog p{color:#c3d0df;line-height:1.5}.action{border:0;border-radius:12px;background:#dda0b2;color:#18251e;font-size:18px;font-weight:900;padding:14px 28px}.status{min-height:25px;padding:6px;text-align:center;font-weight:800;color:#24354a}.controls{display:flex;justify-content:center;margin:10px 0}.pad{display:grid;grid-template-columns:repeat(3,76px);grid-template-rows:repeat(2,62px);gap:7px}.pad button{border:1px solid #c58fa1;border-radius:14px;background:#dda0b2;color:#26382d;font-size:27px;touch-action:none}.pad button[data-key="ArrowUp"]{grid-column:2;grid-row:1}.pad button[data-key="ArrowLeft"]{grid-column:1;grid-row:2}.pad button[data-key="ArrowDown"]{grid-column:2;grid-row:2}.pad button[data-key="ArrowRight"]{grid-column:3;grid-row:2}.leader{background:#fff5f7;color:#243044;border-radius:16px;padding:14px;margin:12px 0}.leader h2{margin:0 0 8px}.leader-tabs{display:flex;gap:7px;margin:8px 0}.leader-tabs button{border:1px solid #aeb8c6;border-radius:8px;padding:7px 12px;background:#fff;color:#243044}.leader-tabs button.active{background:#26384d;color:white}.leader ol{columns:2;margin:0;padding-left:24px}.back,.intro,.foot{display:none!important}@media(max-width:600px){.stage canvas{height:68vh;min-height:390px}.sky-question{top:92px}.pad{grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px)}.leader ol{columns:1}}
-</style></head><body><header class="topbar"><a class="brand brand-logo" href="/" aria-label="Laten pelit – etusivu"><img src="/laten-pelit-logo-transparent.webp" alt="Laten pelit"></a><div class="top-actions"><div class="admin-menu"><button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-label="Avaa valikko" aria-expanded="false"><span></span><span></span><span></span></button><div id="admin-menu-panel" class="admin-menu-panel" hidden><a href="/admin/">Ylläpito</a><div class="theme-picker"><span class="theme-title">Väriteema</span><button type="button" data-theme-choice="white">Valkoinen</button><button type="button" data-theme-choice="black">Musta</button><button type="button" data-theme-choice="pink">Vaaleanpunainen</button><button type="button" data-theme-choice="green">Vihreä</button></div></div></div><span class="top-note">PELAA JA OPPI</span><span id="player-label" class="player-label"></span><button id="end-session" class="end-session" type="button">Lopeta pelaaminen</button></div></header>
-
-<main class="drive-wrap"><div class="stage"><canvas id="view" aria-label="Liikenneruuhka-ajopeli"></canvas><div class="drive-readout"><span id="gear-readout">3 / 6</span><span id="speed-readout">80 km/h</span></div><div class="overlay" id="overlay"><div class="dialog"><h2 id="dialog-title">🚗 Liikenneruuhka</h2><p id="dialog-copy">Ohjaa autoa nuolilla. ← → vaihtaa kaistaa, ↑ kiihdyttää ja ↓ jarruttaa.</p><button class="action" id="start">Aloita peli</button></div></div></div><div class="controls"><div class="pad" aria-label="Kosketusohjaimet"><button type="button" data-key="ArrowUp" aria-label="Kiihdytä">↑</button><button type="button" data-key="ArrowLeft" aria-label="Vasemmalle">←</button><button type="button" data-key="ArrowDown" aria-label="Jarruta">↓</button><button type="button" data-key="ArrowRight" aria-label="Oikealle">→</button></div></div>
+:root{color-scheme:dark}body{margin:0;background:#101827;color:#f8fafc;font-family:system-ui,sans-serif}
+.topbar{position:relative;z-index:10}.drive-wrap{max-width:1180px;margin:8px auto;padding:8px}
+.stage{position:relative;overflow:hidden;border:2px solid #40536c;border-radius:18px;background:#9bc7e8;box-shadow:0 18px 50px #0007}
+#view{display:block;width:100%;height:min(76vh,780px);min-height:420px;touch-action:none}
+.readout{position:absolute;z-index:2;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}
+.readout span{background:#101827dc;border:1px solid #ffffff55;border-radius:10px;padding:7px 12px;font-weight:850;white-space:nowrap}
+.overlay{position:absolute;z-index:5;inset:0;display:grid;place-items:center;padding:18px;background:#08111de8;text-align:center}
+.overlay[hidden]{display:none}.dialog{max-width:430px;background:#17263a;border:1px solid #53677f;border-radius:18px;padding:24px;box-shadow:0 15px 50px #0009}
+.dialog h2{margin:0 0 8px}.dialog p{color:#c3d0df;line-height:1.5}.action{border:0;border-radius:11px;background:#f6c445;color:#172033;font-size:17px;font-weight:900;padding:12px 24px;cursor:pointer}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 0}.pad{display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,54px);gap:6px}
+.pad button{border:1px solid #52657e;background:#24364d;color:#fff;border-radius:10px;font-size:24px;touch-action:none}
+.pad button[data-key="ArrowUp"]{grid-column:2;grid-row:1}.pad button[data-key="ArrowLeft"]{grid-column:1;grid-row:2}.pad button[data-key="ArrowDown"]{grid-column:2;grid-row:2}.pad button[data-key="ArrowRight"]{grid-column:3;grid-row:2}
+@media(max-width:600px){#view{height:68vh;min-height:390px}.controls{margin:8px 0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand brand-logo" href="/" aria-label="Laten pelit – etusivu"><img src="/laten-pelit-logo-transparent.webp" alt="Laten pelit"></a>
+<div class="top-actions">
+<div class="admin-menu"><button id="admin-menu-toggle" class="admin-menu-toggle" type="button" aria-label="Avaa valikko" aria-expanded="false"><span></span><span></span><span></span></button><div id="admin-menu-panel" class="admin-menu-panel" hidden><a href="/admin/">Ylläpito</a><div class="theme-picker"><span class="theme-title">Väriteema</span><button type="button" data-theme-choice="white">Valkoinen</button><button type="button" data-theme-choice="black">Musta</button><button type="button" data-theme-choice="pink">Vaaleanpunainen</button><button type="button" data-theme-choice="green">Vihreä</button></div></div></div>
+<span class="top-note">PELAA JA OPPI</span><span id="player-label" class="player-label"></span><button id="end-session" class="end-session" type="button">Lopeta pelaaminen</button>
+</div></header>
+<main class="drive-wrap">
+<div class="stage"><canvas id="view" aria-label="Kolmiulotteinen ajopeli"></canvas>
+<div class="readout"><span id="gear-readout">3 / 6</span><span id="speed-readout">80 km/h</span></div>
+<div class="overlay" id="overlay"><div class="dialog"><h2>🚗 Liikenneruuhka</h2><p>Ohjaa autoa nuolinäppäimillä. Vasemmalle ja oikealle vaihdat kaistaa. Ylös kiihdyttää ja alas jarruttaa.</p><button class="action" id="start" type="button">Aloita peli</button></div></div>
+</div>
+<div class="controls"><div class="pad" aria-label="Kosketusohjaimet"><button type="button" data-key="ArrowUp" aria-label="Kiihdytä">↑</button><button type="button" data-key="ArrowLeft" aria-label="Vasemmalle">←</button><button type="button" data-key="ArrowDown" aria-label="Jarruta">↓</button><button type="button" data-key="ArrowRight" aria-label="Oikealle">→</button></div></div>
 </main>
-<script src="../../player.js?v=2"></script><script>
-const pn=PelipesaPlayer.get();if(!pn)location.replace('../../');document.getElementById('player-label').textContent='Pelaaja: '+pn;document.getElementById('end-session').onclick=()=>{if(confirm('Lopetetaanko pelaaminen?')){PelipesaPlayer.end();location.href='../../'}};const mb=document.getElementById('admin-menu-toggle'),mp=document.getElementById('admin-menu-panel');mb.onclick=()=>{mp.hidden=!mp.hidden;mb.setAttribute('aria-expanded',String(!mp.hidden))};document.addEventListener('click',e=>{if(!e.target.closest('.admin-menu')){mp.hidden=true;mb.setAttribute('aria-expanded','false')}});function setTheme(t){if(!['white','black','pink','green'].includes(t))t='white';document.body.dataset.theme=t;localStorage.setItem('pelipesa-theme',t)}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeChoice));setTheme(localStorage.getItem('pelipesa-theme')||'white');
-</script>
+<script src="../../player.js?v=2"></script>
 <script>
-(()=>{'use strict';
-const canvas=document.getElementById('view'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const LANES=5, speeds=[150,115,80,45,18,0], laneW=1;
-let w=0,h=0,dpr=1,playing=false,over=false,lane=2,gear=3,worldTravel=0,last=0,cameraX=0;
-const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1));
-function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);w=Math.max(1,r.width);h=Math.max(1,r.height);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}new ResizeObserver(resize).observe(canvas);resize();
-function newQuestion(){let a=rnd(1,14),b=rnd(1,20-a);if(Math.random()<.5){a=rnd(5,18);b=rnd(1,20-a)}return {a,b,answer:a+b}}
-function updateQuestion(){question=newQuestion();$('question').textContent=question.a+' + '+question.b+' = ?'}
-function status(t,kind=''){ /* pelin tilaviestit pidetään piilossa */ }
-function ui(){$('score').textContent=score;$('lives').textContent='❤️'.repeat(lives)+'♡'.repeat(3-lives)}
-function makeWall(){const q=newQuestion(),opts=new Set([q.answer]);while(opts.size<LANES){let v=Math.max(0,Math.min(20,q.answer+rnd(-7,7)));opts.add(v)}wall={distance:190,answer:q.answer,opts:[...opts].sort(()=>Math.random()-.5)};question=q;$('question').textContent=q.a+' + '+q.b+' = ?'}
-function damage(msg){if(!playing||over)return;lives--;gear=6;pausedAtWall=!!wall;ui();status(msg+' Hidasta tai vaihda kaistaa ja jatka nuolella ylös.','bad');if(lives<=0)endGame()}
-function endGame(){playing=false;over=true;$('dialog-title').textContent='Matka päättyi!';$('dialog-copy').textContent='Sait '+score+' pistettä. Kokeile uudelleen!';$('start').textContent='Aja uudelleen';$('overlay').hidden=false;saveScore()}
-function saveScore(){const nick=window.PelipesaPlayer?.get?.();if(!nick||score<=0)return;fetch('/api/scores',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({game:'liikenneruuhka',nickname:nick,score})}).then(loadScores).catch(()=>{})}
-let boardMode='daily';async function loadScores(){try{const r=await fetch('/api/scores?game=liikenneruuhka',{cache:'no-store'}),d=await r.json();$('leader-day').textContent='Päivä '+d.day+' · Suomen aikaa';$('leaders').innerHTML=((boardMode==='daily'?d.daily:d.alltime)||[]).map(x=>'<li>'+String(x.nickname).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+' – '+x.score+'</li>').join('')||'<li>Ei tuloksia vielä</li>'}catch{$('leaders').innerHTML='<li>Tuloksia ei voitu ladata</li>'}}
-document.querySelectorAll('[data-board]').forEach(b=>b.onclick=()=>{boardMode=b.dataset.board;document.querySelectorAll('[data-board]').forEach(x=>x.classList.toggle('active',x===b));loadScores()});
-function start(){lane=2;gear=3;worldTravel=0;cameraX=0;over=false;playing=true;$('overlay').hidden=true;$('start').textContent='Aloita peli';updateDriveReadout()}
-$('start').onclick=start;
-function updateDriveReadout(){$('gear-readout').textContent=gear+' / 6';$('speed-readout').textContent=[150,115,80,45,18,0][gear-1]+' km/h'}\nfunction act(k){if(!playing||over)return;if(k==='ArrowLeft')lane=Math.max(0,lane-1);if(k==='ArrowRight')lane=Math.min(4,lane+1);if(k==='ArrowDown')gear=Math.min(6,gear+1);if(k==='ArrowUp')gear=Math.max(1,gear-1);updateDriveReadout()}
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();act(e.key)}});
-document.querySelectorAll('.pad button').forEach(b=>{b.addEventListener('pointerdown',e=>{e.preventDefault();act(b.dataset.key)})});
-function roadHalfAt(z){const t=Math.max(0,Math.min(1,1-z/210));return w*(.012+.478*t)}
-function projectX(l,z){const half=roadHalfAt(z);return w/2+(l-2)*half*2/LANES}
-function projectY(z){const t=Math.max(0,Math.min(1,1-z/210));return h*.2+t*h*.78}
-function drawCar(x,y,scale,color,player=false){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#11192366';ctx.beginPath();ctx.ellipse(0,8,27,10,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111820';ctx.fillRect(-24,-24,8,40);ctx.fillRect(16,-24,8,40);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-22,18);ctx.lineTo(-25,-20);ctx.lineTo(-16,-42);ctx.lineTo(16,-42);ctx.lineTo(25,-20);ctx.lineTo(22,18);ctx.closePath();ctx.fill();ctx.fillStyle=player?'#16445c':'#b8d5e0';ctx.fillRect(-15,-35,30,18);ctx.fillStyle='#0c2431';ctx.fillRect(-15,-15,30,22);ctx.fillStyle='#ffe9a8';ctx.fillRect(-19,12,10,5);ctx.fillRect(9,12,10,5);ctx.fillStyle='#d9e3e9';ctx.fillRect(-10,20,20,4);ctx.restore()}
-function drawTree(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#65452e';ctx.fillRect(-3,-25,6,28);ctx.fillStyle='#236344';ctx.beginPath();ctx.moveTo(0,-82);ctx.lineTo(-25,-25);ctx.lineTo(25,-25);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(0,-60);ctx.lineTo(-30,-8);ctx.lineTo(30,-8);ctx.closePath();ctx.fill();ctx.restore()}
-function drawRoadCar(cx,baseY,scale){ctx.save();ctx.translate(cx,baseY);ctx.scale(scale,scale);
-// shadow and tyres
-ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(0,9,92,24,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#111820';ctx.fillRect(-91,-85,20,105);ctx.fillRect(71,-85,20,105);
-// lower body and rear quarter panels
-const body=ctx.createLinearGradient(-90,0,90,0);body.addColorStop(0,'#8e171b');body.addColorStop(.18,'#e13a36');body.addColorStop(.52,'#fa5148');body.addColorStop(.82,'#d72c2d');body.addColorStop(1,'#771419');
-ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-78,18);ctx.lineTo(-88,-78);ctx.lineTo(-73,-145);ctx.lineTo(73,-145);ctx.lineTo(88,-78);ctx.lineTo(78,18);ctx.closePath();ctx.fill();
-ctx.fillStyle='#9f2023';ctx.fillRect(-76,-35,152,11);ctx.fillStyle='#b9c3c8';ctx.fillRect(-35,8,70,10);
-// boot lid
-ctx.fillStyle='#d82d2e';ctx.beginPath();ctx.moveTo(-68,-145);ctx.lineTo(-58,-184);ctx.lineTo(58,-184);ctx.lineTo(68,-145);ctx.closePath();ctx.fill();
-// rear window and roof
-ctx.fillStyle='#0c2637';ctx.beginPath();ctx.moveTo(-57,-184);ctx.lineTo(-48,-251);ctx.quadraticCurveTo(0,-267,48,-251);ctx.lineTo(57,-184);ctx.closePath();ctx.fill();
-ctx.strokeStyle='#6d9bac';ctx.lineWidth=4;ctx.stroke();
-ctx.fillStyle='#172c3a';ctx.fillRect(-48,-250,96,7);
-// brake lights, indicators, plate and details
-for(const x of [-66,66]){ctx.fillStyle='#f8e9ae';ctx.fillRect(x-13,-53,26,17);ctx.fillStyle='#e92127';ctx.fillRect(x-13,-73,26,12);ctx.fillStyle='#fff4c4';ctx.fillRect(x-9,-50,18,4)}
-ctx.fillStyle='#aeb8bd';ctx.fillRect(-27,-22,54,9);ctx.fillStyle='#263746';ctx.fillRect(-22,-20,44,5);
-ctx.fillStyle='#5e1519';ctx.fillRect(-81,-93,162,5);ctx.fillStyle='#f16b60';ctx.fillRect(-65,-137,130,4);
-ctx.restore()}
-function render(){ctx.clearRect(0,0,w,h);
-const sky=ctx.createLinearGradient(0,0,0,h*.48);sky.addColorStop(0,'#8ec9e9');sky.addColorStop(1,'#e6f2f1');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h*.48);
-const horizon=h*.27;ctx.fillStyle='#477c48';ctx.fillRect(0,horizon,w,h-horizon);
-// camera-following road geometry
-const cameraShift=(lane-2)*w*.028;
-ctx.fillStyle='#414952';ctx.beginPath();ctx.moveTo(w/2-w*.012-cameraShift,horizon);ctx.lineTo(w/2+w*.012-cameraShift,horizon);ctx.lineTo(w*.98-cameraShift,h);ctx.lineTo(w*.02-cameraShift,h);ctx.closePath();ctx.fill();
-function roadEdgeX(t,side){return w/2-cameraShift+side*(w*(.012+.468*t))}
-ctx.strokeStyle='#f6f5eb';ctx.lineWidth=5;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(w/2-cameraShift+side*w*.012,horizon);ctx.lineTo(roadEdgeX(1,side),h);ctx.stroke()}
-// four dashed dividers, scrolling toward the camera
-for(let divider=1;divider<5;divider++){for(let i=0;i<13;i++){const z=((i*22-worldTravel*1.1)%220+220)%220,t=1-z/220,y=horizon+t*(h-horizon),x=w/2-cameraShift+(divider-2.5)*w*(.008+.092*t);const dashH=3+14*t;ctx.strokeStyle='#f5f4e9';ctx.lineWidth=1+3*t;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+dashH);ctx.stroke()}}
-// roadside trees stay beyond the road edge and approach with the camera
-for(const side of [-1,1])for(let i=0;i<18;i++){const z=((i*14-worldTravel*1.55)%220+220)%220,t=1-z/220,y=horizon+t*(h-horizon),edge=roadEdgeX(t,side),x=edge+side*(w*(.035+.035*t)),sc=.13+.43*t;drawTree(x,y,sc)}
-// camera stays behind the player and smoothly follows lane changes
-const targetShift=(lane-2)*w*.045;cameraX+=(targetShift-cameraX)*.16;
-drawRoadCar(w/2+cameraX,h*.91,Math.min(1.05,w/520));
-}
-function tick(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;if(playing&&gear<6)worldTravel+=([150,115,80,45,18,0][gear-1]/3.6)*dt*7;render();requestAnimationFrame(tick)}
-requestAnimationFrame(tick);
-})();</script></body></html>
+(()=>{const playerName=window.PelipesaPlayer?.get?.();if(!playerName){location.replace('../../');return}document.getElementById('player-label').textContent='Pelaaja: '+playerName;document.getElementById('end-session').onclick=()=>{if(confirm('Lopetetaanko pelaaminen?')){PelipesaPlayer.end();location.href='../../'}};const toggle=document.getElementById('admin-menu-toggle'),panel=document.getElementById('admin-menu-panel');toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))};document.addEventListener('click',e=>{if(!e.target.closest('.admin-menu')){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});function theme(t){if(!['white','black','pink','green'].includes(t))t='white';document.body.dataset.theme=t;localStorage.setItem('pelipesa-theme',t)}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>theme(b.dataset.themeChoice));theme(localStorage.getItem('pelipesa-theme')||'white')})();
+</script>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+const canvas=document.getElementById('view');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9e4);scene.fog=new THREE.Fog(0x9bc9e4,90,260);
+const camera=new THREE.PerspectiveCamera( sixty(),1,.1,500);
+function sixty(){return 62}
+scene.add(new THREE.HemisphereLight(0xeaf5ff,0x40513b,2.1));
+const sun=new THREE.DirectionalLight(0xffedcf,2.8);sun.position.set(-25,38,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const material=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const asphalt=material(0x343b44),line=material(0xf5f2e8),grass=material(0x477b49),treeGreen=material(0x286443),trunkMat=material(0x76513a);
+const roadWidth=20,laneWidth=4;
+const road=new THREE.Mesh(new THREE.PlaneGeometry(roadWidth,520),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,-.13,-190);road.receiveShadow=true;scene.add(road);
+for(const side of [-1,1]){const verge=new THREE.Mesh(new THREE.PlaneGeometry(34,520),grass);verge.rotation.x=-Math.PI/2;verge.position.set(side*27,-.18,-190);verge.receiveShadow=true;scene.add(verge)}
+for(let i=0;i<=5;i++){const x=-roadWidth/2+i*laneWidth;const edge=i===0||i===5;const stripe=new THREE.Mesh(new THREE.BoxGeometry(edge?.18:.09,.035,520),line);stripe.position.set(x,-.095,-190);scene.add(stripe)}
+const dashSegments=[];for(let lane=1;lane<5;lane++)for(let z=-430;z<60;z+=18){const dash=new THREE.Mesh(new THREE.BoxGeometry(.09,.04,7),line);dash.position.set(-roadWidth/2+lane*laneWidth,-.085,z);scene.add(dash);dashSegments.push(dash)}
+const trees=[];for(const side of [-1,1])for(let z=-420;z<30;z+=18){const group=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.18,.28,2.1,8),trunkMat);trunk.position.y=1.05;trunk.castShadow=true;group.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.7,4.4,8),treeGreen);crown.position.y=3.9;crown.castShadow=true;group.add(crown);group.position.set(side*(13+Math.random()*2),0,z);scene.add(group);trees.push(group)}
+function buildCar(){const car=new THREE.Group();const paint=material(0xc9272d,.28,.32),dark=material(0x101820),glass=material(0x17384a,.16,.25),chrome=material(0xb9c5cc,.22,.75),rubber=material(0x101216);
+const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.72,4.45),paint);body.position.y=.83;body.castShadow=true;car.add(body);
+const hood=new THREE.Mesh(new THREE.BoxGeometry(1.94,.18,1.25),paint);hood.position.set(0,1.2,1.45);car.add(hood);
+const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.66,.85,2.12),glass);cabin.position.set(0,1.55,-.25);cabin.castShadow=true;car.add(cabin);
+const roof=new THREE.Mesh(new THREE.BoxGeometry(1.62,.12,1.55),paint);roof.position.set(0,1.99,-.24);car.add(roof);
+const rearWindow=new THREE.Mesh(new THREE.BoxGeometry(1.48,.57,.035),glass);rearWindow.position.set(0,1.58,-1.33);car.add(rearWindow);
+const windshield=new THREE.Mesh(new THREE.BoxGeometry(1.48,.57,.035),glass);windshield.position.set(0,1.58,.82);car.add(windshield);
+for(const x of [-1,1])for(const z of [-1.42,1.42]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.24,24),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.49,z);wheel.castShadow=true;car.add(wheel);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.25,20),chrome);hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,.49,z);car.add(hub)}
+for(const x of [-.7,.7]){const tail=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.08),material(0xff2929,.3));tail.position.set(x,.88,-2.27);car.add(tail);const head=new THREE.Mesh(new THREE.BoxGeometry(.42,.2,.08),material(0xfff0b4,.25));head.position.set(x,.88,2.27);car.add(head)}
+const bumper=new THREE.Mesh(new THREE.BoxGeometry(1.98,.18,.16),dark);bumper.position.set(0,.52,-2.27);car.add(bumper);
+const plate=new THREE.Mesh(new THREE.BoxGeometry(.72,.22,.035),chrome);plate.position.set(0,.75,-2.29);car.add(plate);
+const mirrorMat=material(0x222d35);for(const x of [-1.08,1.08]){const mirror=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.3),paint);mirror.position.set(x,1.42,.52);car.add(mirror)}
+return car}
+const car=buildCar();car.position.set(0,0,4);scene.add(car);
+let laneIndex=2,targetX=0,currentSpeed=80,gear=3,active=false,lastTime=performance.now(),travel=0;
+const speeds=[150,115,80,45,18,0];
+const gearText=document.getElementById('gear-readout'),speedText=document.getElementById('speed-readout');
+function updateReadout(){gearText.textContent=gear+' / 6';speedText.textContent=speeds[gear-1]+' km/h'}
+function start(){active=true;document.getElementById('overlay').hidden=true;laneIndex=2;targetX=0;gear=3;currentSpeed=80;travel=0;car.position.x=0;camera.position.set(0,7.2,15);updateReadout()}
+document.getElementById('start').addEventListener('click',start);
+function control(key){if(!active)return;if(key==='ArrowLeft')laneIndex=Math.max(0,laneIndex-1);if(key==='ArrowRight')laneIndex=Math.min(4,laneIndex+1);if(key==='ArrowUp')gear=Math.max(1,gear-1);if(key==='ArrowDown')gear=Math.min(6,gear+1);targetX=(laneIndex-2)*laneWidth;currentSpeed=speeds[gear-1];updateReadout()}
+window.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();control(event.key)}});
+document.querySelectorAll('.pad button').forEach(button=>button.addEventListener('pointerdown',event=>{event.preventDefault();control(button.dataset.key)}));
+function resize(){const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(canvas);resize();
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;if(active&&currentSpeed>0){const movement=currentSpeed/3.6*dt*2.7;travel+=movement;for(const dash of dashSegments){dash.position.z+=movement;if(dash.position.z>24)dash.position.z-=490}for(const tree of trees){tree.position.z+=movement;if(tree.position.z>28)tree.position.z-=450}}
+car.position.x+=(targetX-car.position.x)*Math.min(1,dt*7);car.rotation.z+=( -(targetX-car.position.x)*.045-car.rotation.z)*Math.min(1,dt*5);
+const cameraTargetX=car.position.x*.88;camera.position.x+=(cameraTargetX-camera.position.x)*Math.min(1,dt*3.5);camera.position.y=7.2;camera.position.z=15;camera.lookAt(car.position.x*.82,1.0,-14);
+renderer.render(scene,camera)}
+updateReadout();requestAnimationFrame(animate);
+</script>
+</body></html>
