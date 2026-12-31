@@ -77,8 +77,20 @@ function makePlant(){
  }
  return group;
 }
-for(const side of [-1,1])for(let z=-430;z<32;z+=7+Math.random()*8){
- const plant=makePlant();plant.position.set(side*(12.5+Math.random()*8),0,z);plant.rotation.y=Math.random()*Math.PI*2;plant.scale.setScalar(.65+Math.random()*.85);scene.add(plant);vegetation.push(plant)
+// Dense, continuous roadside vegetation over the full visible grass verges.
+for(const side of [-1,1]){
+ for(let z=-470;z<48;z+=3.0+Math.random()*2.2){
+  const count=2+Math.floor(Math.random()*3);
+  for(let n=0;n<count;n++){
+   const plant=makePlant();
+   const x=side*(11.2+Math.random()*23.5);
+   plant.position.set(x,0,z+(Math.random()-.5)*2.8);
+   plant.rotation.y=Math.random()*Math.PI*2;
+   const scale=.62+Math.random()*1.25;
+   plant.scale.setScalar(scale);
+   scene.add(plant);vegetation.push(plant);
+  }
+ }
 }
 function buildCar(){const car=new THREE.Group();const paint=material(0xc9272d,.28,.32),dark=material(0x101820),glass=material(0x17384a,.16,.25),chrome=material(0xb9c5cc,.22,.75),rubber=material(0x101216);
 const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.72,4.45),paint);body.position.y=.83;body.castShadow=true;car.add(body);
@@ -105,7 +117,7 @@ function resize(){const width=canvas.clientWidth,height=canvas.clientHeight;if(!
 new ResizeObserver(resize).observe(canvas);resize();
 function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;if(active&&currentSpeed>0){const movement=currentSpeed/3.6*dt*2.7;travel+=movement;for(const dash of dashSegments){dash.position.z+=movement;if(dash.position.z>24)dash.position.z-=490}for(let i=0;i<vegetation.length;i++){const plant=vegetation[i];plant.position.z+=movement;if(plant.position.z>28){scene.remove(plant);const fresh=makePlant();fresh.position.set((plant.position.x<0?-1:1)*(12.5+Math.random()*8),0,plant.position.z-460);fresh.rotation.y=Math.random()*Math.PI*2;fresh.scale.setScalar(.65+Math.random()*.85);vegetation[i]=fresh;scene.add(fresh)}}}
 car.position.x+=(targetX-car.position.x)*Math.min(1,dt*7);car.rotation.z+=( -(targetX-car.position.x)*.045-car.rotation.z)*Math.min(1,dt*5);
-const cameraTargetX=car.position.x*.88;camera.position.x+=(cameraTargetX-camera.position.x)*Math.min(1,dt*3.5);camera.position.y=7.2;camera.position.z=15;camera.lookAt(car.position.x*.82,1.0,-14);
+const cameraTargetX=car.position.x+0.12;camera.position.x+=(cameraTargetX-camera.position.x)*Math.min(1,dt*11);camera.position.y=6.9;camera.position.z=15.8;camera.lookAt(car.position.x,1.15,-16);
 renderer.render(scene,camera)}
 requestAnimationFrame(animate);
 </script>
