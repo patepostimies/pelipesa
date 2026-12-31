@@ -38,6 +38,10 @@
 <script>
 (()=>{const playerName=window.PelipesaPlayer?.get?.();if(!playerName){location.replace('../../');return}document.getElementById('player-label').textContent='Pelaaja: '+playerName;document.getElementById('end-session').onclick=()=>{if(confirm('Lopetetaanko pelaaminen?')){PelipesaPlayer.end();location.href='../../'}};const toggle=document.getElementById('admin-menu-toggle'),panel=document.getElementById('admin-menu-panel');toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))};document.addEventListener('click',e=>{if(!e.target.closest('.admin-menu')){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});function theme(t){if(!['white','black','pink','green'].includes(t))t='white';document.body.dataset.theme=t;localStorage.setItem('pelipesa-theme',t)}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>theme(b.dataset.themeChoice));theme(localStorage.getItem('pelipesa-theme')||'white')})();
 </script>
+<script>
+// Start-painikkeen varmistus: painike toimii myös ennen 3D-moduulin latautumista.
+(()=>{const button=document.getElementById('start');button.addEventListener('click',()=>{window.__liikenneruuhkaStartRequested=true;document.getElementById('overlay').hidden=true;});})();
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const canvas=document.getElementById('view');
@@ -122,6 +126,7 @@ let laneIndex=2,targetX=0,currentSpeed=80,gear=3,active=false,lastTime=performan
 const speeds=[150,115,80,45,18,0];
 function start(){active=true;document.getElementById('overlay').hidden=true;laneIndex=2;targetX=0;gear=3;currentSpeed=80;travel=0;car.position.x=0;camera.position.set(0,7.2,15)}
 document.getElementById('start').addEventListener('click',start);
+if(window.__liikenneruuhkaStartRequested)start();
 function control(key){if(!active)return;if(key==='ArrowLeft')laneIndex=Math.max(0,laneIndex-1);if(key==='ArrowRight')laneIndex=Math.min(4,laneIndex+1);if(key==='ArrowUp')gear=Math.max(1,gear-1);if(key==='ArrowDown')gear=Math.min(6,gear+1);targetX=(laneIndex-2)*laneWidth;currentSpeed=speeds[gear-1]}
 window.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();control(event.key)}});
 document.querySelectorAll('.pad button').forEach(button=>button.addEventListener('pointerdown',event=>{event.preventDefault();control(button.dataset.key)}));
