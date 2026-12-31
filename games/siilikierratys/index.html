@@ -8,14 +8,11 @@
 <link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="../oppipelit.css">
 </head>
 <body class="learning-body" data-game="environment">
-<header class="topbar"><a class="brand brand-logo" href="/" aria-label="Laten pelit – etusivu"><img src="/laten-pelit-logo-transparent.webp" alt="Laten pelit"></a><span class="top-note">PELAA JA OPPI</span></header>
+
 <main class="learning-wrap">
-<a class="learning-back" href="../../">← Takaisin pelivalikoimaan</a>
-<div class="player-strip"><span>Pelaaja: <strong id="player-name-display"></strong></span><button id="end-session" type="button">Lopeta pelaaminen</button></div>
-<section class="learning-hero">
-<div><div class="learning-kicker" id="game-kicker"></div><h1 id="game-title">Siilin kierrätyspuoti</h1><p id="game-subtitle">Lajittele kuljetinhihnalla liikkuvat arjen jätteet oikeisiin astioihin ennen kuin ne ehtivät ohi.</p></div>
-<div class="mascot-zone"><span class="mascot-spark one">✨</span><div class="mascot-wrap"><span class="mascot" id="mascot">⭐</span><span class="mascot-caption" id="mascot-text">Valmiina seikkailuun?</span></div><span class="mascot-spark two">🌟</span></div>
-</section>
+
+
+
 <div class="game-hud">
 <div><small>PISTEET</small><strong id="score">0</strong></div>
 <div><small>TEHTÄVÄ / TASO</small><strong id="task-count">1</strong></div>
@@ -24,7 +21,7 @@
 </div>
 <section class="arcade-panel">
 <div class="arcade-toolbar"><span id="game-status" role="status" aria-live="polite">Valitse Aloita peli.</span><div class="toolbar-actions"><button id="pause-game" type="button" disabled>Tauko</button><button id="start-game" class="start-game" type="button">Aloita peli</button></div></div>
-<div class="canvas-wrap"><canvas id="game-canvas" width="900" height="480" aria-label="Pelialue"></canvas><div id="math-challenge" class="math-challenge" hidden><form id="math-form"><small>RAKETIN TARKISTUS</small><h2 id="math-question">Paljonko on 8 + 7?</h2><label for="math-answer">Kirjoita vastaus</label><div class="math-entry"><input id="math-answer" type="number" inputmode="numeric" autocomplete="off" required><button type="submit">Tarkista</button></div><p id="math-feedback" role="status" aria-live="polite"></p></form></div></div>
+<div class="canvas-wrap"><div class="game-hud-overlay"><div><small>PISTEET</small><strong id="hud-score">0</strong></div><div><small>ELÄMÄT</small><strong id="hud-lives">❤️❤️❤️</strong></div><div><small>TEHTÄVÄ</small><strong id="hud-task">1</strong></div></div><div class="game-start-overlay" id="game-start-overlay"><div class="game-start-card"><h1>Siilin kierrätyspuoti</h1><p>Valmis pelaamaan?</p><div id="game-help-content" hidden><p id="control-help"></p><p id="game-tip"></p></div><button type="button" id="help-toggle">Ohjeet</button><button type="button" id="overlay-start">Aloita peli</button></div></div><canvas id="game-canvas" width="900" height="480" aria-label="Pelialue"></canvas><div id="math-challenge" class="math-challenge" hidden><form id="math-form"><small>RAKETIN TARKISTUS</small><h2 id="math-question">Paljonko on 8 + 7?</h2><label for="math-answer">Kirjoita vastaus</label><div class="math-entry"><input id="math-answer" type="number" inputmode="numeric" autocomplete="off" required><button type="submit">Tarkista</button></div><p id="math-feedback" role="status" aria-live="polite"></p></form></div></div>
 <div class="arcade-controls">
 <div class="control-instructions" id="control-help">Ohjaus: nuolinäppäimet ja välilyönti.</div>
 <div class="touch-pad" aria-label="Peliohjaimet"><button type="button" data-dir="left" aria-label="Vasemmalle">◀</button><button type="button" data-dir="up" aria-label="Ylös">▲</button><button type="button" data-dir="right" aria-label="Oikealle">▶</button><button type="button" data-dir="down" aria-label="Alas">▼</button></div>
@@ -38,6 +35,5 @@
 <ol class="leader-list" id="leader-list"><li>Ladataan…</li></ol>
 <p class="leader-note">Yksi päivän paras tulos nimimerkkiä kohden. Päivä vaihtuu keskiyöllä Suomen aikaa.</p>
 </section>
-</main>
-<script src="../../player.js"></script><script src="../oppipelit.js"></script>
+</main><style>.topbar,.learning-back,.player-strip,.learning-hero,.arcade-toolbar,.arcade-controls,.game-tip{display:none!important}.learning-body{background:#101827!important}.learning-wrap{margin:8px auto;padding:0 10px}.arcade-panel{position:relative;padding:0;border:0;background:transparent}.canvas-wrap{position:relative;border:0}.game-hud-overlay{position:absolute;z-index:4;top:8px;left:8px;right:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;pointer-events:none}.game-hud-overlay>div{background:#101827dd;border:1px solid #ffffff44;border-radius:10px;padding:7px;text-align:center}.game-hud-overlay small{display:block;color:#dce7f5;font-weight:800;font-size:10px}.game-hud-overlay strong{color:white;font-size:18px}.game-start-overlay{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:#08111ddd;padding:16px}.game-start-overlay[hidden]{display:none!important}.game-start-card{max-width:420px;width:100%;background:#1b2b42;color:#fff;border:1px solid #60748e;border-radius:18px;padding:22px;text-align:center}.game-start-card p{color:#d5dfec}.game-start-card button{margin:5px;border:0;border-radius:10px;padding:11px 16px;background:#f6c445;color:#172033;font-weight:900}.arcade-leader{margin-top:12px;background:#1b2b42;color:#fff}.arcade-leader h2,.leader-list li{color:#fff}.leader-date,.leader-note{color:#c4d0df}.leader-tabs button{background:#263b55;color:#fff}.leader-tabs button.active{background:#f6c445;color:#172033}.math-challenge{z-index:10}@media(max-width:600px){.canvas-wrap canvas{aspect-ratio:4/5}.game-hud-overlay strong{font-size:15px}}</style><script>document.getElementById("overlay-start").onclick=()=>{document.getElementById("start-game").click();document.getElementById("game-start-overlay").hidden=true};document.getElementById("help-toggle").onclick=()=>{const x=document.getElementById("game-help-content");x.hidden=!x.hidden};const syncHud=()=>{for(const [a,b] of [["score","hud-score"],["lives","hud-lives"],["task-count","hud-task"]]){const e=document.getElementById(a);if(e)document.getElementById(b).textContent=e.textContent}};new MutationObserver(syncHud).observe(document.querySelector(".game-hud"),{subtree:true,childList:true,characterData:true});syncHud();</script><script src="../../player.js"></script><script src="../oppipelit.js"></script>
 </body></html>
