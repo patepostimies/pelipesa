@@ -13,9 +13,9 @@ const player=window.PelipesaPlayer&&PelipesaPlayer.get();
 if(!player){location.replace("../../");return;}
 const canvas=$("game-canvas"),ctx=canvas.getContext("2d");
 const ui={title:$("game-title"),kicker:$("game-kicker"),subtitle:$("game-subtitle"),mascot:$("mascot"),mascotText:$("mascot-text"),player:$("player-name-display"),end:$("end-session"),score:$("score"),task:$("task-count"),lives:$("lives"),target:$("target-text"),targetLabel:$("target-label"),status:$("game-status"),start:$("start-game"),pause:$("pause-game"),help:$("control-help"),tip:$("game-tip"),math:$("math-challenge"),mathForm:$("math-form"),mathQ:$("math-question"),mathA:$("math-answer"),mathFeedback:$("math-feedback"),bins:$("bin-controls"),boardDate:$("board-date"),board:$("leader-list")};
-ui.player.textContent=player;ui.title.textContent=cfg.title;ui.kicker.textContent=cfg.kicker;ui.subtitle.textContent=cfg.subtitle;ui.mascot.textContent=cfg.mascot;ui.mascotText.textContent=cfg.mascotText;ui.help.textContent=cfg.help;ui.tip.textContent=cfg.tip;
+if(ui.player)ui.player.textContent=player;if(ui.title)ui.title.textContent=cfg.title;if(ui.kicker)ui.kicker.textContent=cfg.kicker;if(ui.subtitle)ui.subtitle.textContent=cfg.subtitle;if(ui.mascot)ui.mascot.textContent=cfg.mascot;if(ui.mascotText)ui.mascotText.textContent=cfg.mascotText;if(ui.help)ui.help.textContent=cfg.help;if(ui.tip)ui.tip.textContent=cfg.tip;
 document.body.dataset.theme=localStorage.getItem("pelipesa-theme")==="blue"?"white":(localStorage.getItem("pelipesa-theme")||"white");
-ui.end.addEventListener("click",()=>{if(confirm("Lopetetaanko pelaaminen? Seuraava pelaaja valitsee uuden nimimerkin.")){PelipesaPlayer.end();location.href="../../";}});
+if(ui.end)ui.end.addEventListener("click",()=>{if(confirm("Lopetetaanko pelaaminen? Seuraava pelaaja valitsee uuden nimimerkin.")){PelipesaPlayer.end();location.href="../../";}});
 const W=900,H=480,keys={left:false,right:false,up:false,down:false};
 let mode="ready",score=0,lives=3,task=1,boardMode="daily",last=0,raf=0,challengeAnswer=0,gameSaved=false,items=[],wordList=[],wordIndex=0,letterProgress=0,letterSpawn=0,playerObj={},hazardX=430,conveyorItem=null,conveyorItems=[],conveyorIndex=0,conveyorSpeed=110,safariAnimals=[],safariIndex=0,safariTarget=null,hitCooldown=0,mathLevel=1;
 function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
