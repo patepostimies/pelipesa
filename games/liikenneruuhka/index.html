@@ -161,6 +161,94 @@ const plate=new THREE.Mesh(new THREE.BoxGeometry(.72,.22,.035),chrome);plate.pos
 const mirrorMat=material(0x222d35);for(const x of [-1.08,1.08]){const mirror=new THREE.Mesh(new THREE.BoxGeometry(.22,.16,.3),paint);mirror.position.set(x,1.42,.52);car.add(mirror)}
 return car}
 const car=buildCar();car.position.set(0,0,4);scene.add(car);
+
+// Traffic: ten distinct vehicle silhouettes, with several non-red paint colours.
+const trafficTypes=['hatchback','sedan','suv','wagon','minivan','pickup','delivery','truck','sports','motorcycle'];
+const trafficColors=[0x2878b8,0xf2f0e8,0x263746,0xf0c52e,0x27845a,0x8c79b8,0x159da0,0x9aa6ad,0xe88928,0x526b83,0xd5d9dc,0x536b36];
+const trafficGlass=material(0x17384a,.2,.18),trafficRubber=material(0x101216),trafficHub=material(0xb9c5cc,.25,.55);
+function addBox(group,w,h,l,x,y,z,paint,edge=0){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),paint);m.position.set(x,y,z);group.add(m);return m;
+}
+function addWheel(group,x,z,r=.34){
+ const w=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.2,14),trafficRubber);w.rotation.z=Math.PI/2;w.position.set(x,r,z);group.add(w);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*.48,r*.48,.21,12),trafficHub);hub.rotation.z=Math.PI/2;hub.position.set(x*1.01,r,z);group.add(hub);
+}
+function buildTrafficVehicle(type,color){
+ const g=new THREE.Group(),paint=material(color,.32,.18),dark=material(0x202a32),glass=trafficGlass;
+ const dims={
+ hatchback:[1.65,3.55,.65,1.35,1.42],
+ sedan:[1.78,4.25,.68,1.48,1.52],
+ suv:[1.92,4.35,.82,1.62,1.65],
+ wagon:[1.8,4.5,.68,1.48,1.58],
+ minivan:[1.92,4.35,.72,1.55,1.72],
+ pickup:[1.9,4.55,.72,1.5,1.48],
+ delivery:[1.95,4.6,.76,1.55,1.9],
+ truck:[2.15,6.6,.82,1.65,2.1],
+ sports:[1.82,4.15,.48,1.18,1.18]
+ };
+ if(type==='motorcycle'){
+  const wheel1=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.16,18),trafficRubber);wheel1.rotation.z=Math.PI/2;wheel1.position.set(0,.34,-1.05);g.add(wheel1);
+  const wheel2=wheel1.clone();wheel2.position.z=1.05;g.add(wheel2);
+  addBox(g,.34,.28,.95,0,.78,0,paint);
+  addBox(g,.48,.2,.55,0,.92,-.42,dark);
+  addBox(g,.12,.48,.16,0,1.05,.65,paint);
+  addBox(g,.72,.07,.08,0,1.18,.75,trafficHub);
+  const riderSeat=addBox(g,.34,.13,.48,0,1.0,-.55,dark);
+  g.scale.set(.9,1,1);return g;
+ }
+ const [w,l,bh,cw,ch]=dims[type];
+ const wheelZ=l*.34;
+ addBox(g,w,bh,l,0,.62,0,paint);
+ if(type==='truck'){
+  addBox(g,w*.88,1.55,l*.57,0,1.72,-.72,material(color,.55,0));
+  addBox(g,w*.86,1.25,l*.25,0,1.58,1.75,paint);
+  addBox(g,w*.78,.9,.035,0,1.85,1.89,glass);
+ }else if(type==='pickup'){
+  addBox(g,w*.84,.55,l*.32,0,1.0,-1.35,dark);
+  addBox(g,w*.82,.12,l*.30,0,1.1,-1.35,paint);
+  addBox(g,w*.88,.12,.12,0,1.0,-.72,paint);
+ }else if(type==='delivery'){
+  addBox(g,w*.94,1.05,l*.56,0,1.55,-.65,paint);
+  addBox(g,w*.82,.85,.035,0,1.55,2.31,glass);
+ }else{
+  const cabinLength=type==='sports'?1.65:(type==='minivan'?2.35:2.05);
+  const cabinY=type==='sports'?1.22:(type==='suv'||type==='minivan'?1.62:1.45);
+  addBox(g,cw,ch,cabinLength,0,cabinY,-.12,glass);
+  addBox(g,cw*.98,.12,cabinLength*.8,0,cabinY+ch*.52,-.12,paint);
+  if(type==='wagon'||type==='hatchback')addBox(g,cw*.94,.55,.06,0,cabinY,-1.05,glass);
+ }
+ const wheelR=type==='sports'?.28:(type==='truck'?.43:.34);
+ for(const x of [-w*.48,w*.48])for(const z of [-wheelZ,wheelZ])addWheel(g,x,z,wheelR);
+ for(const x of [-w*.34,w*.34]){
+  addBox(g,.28,.16,.07,x,.78,l/2+.015,material(0xfff0b4,.3));
+  addBox(g,.28,.16,.07,x,.78,-l/2-.015,material(0xff4545,.3));
+ }
+ if(type==='suv'||type==='minivan'||type==='delivery')for(const x of [-w*.42,w*.42])addBox(g,.1,.1,.48,x,1.25,.35,paint);
+ if(type==='sports')addBox(g,w*.9,.12,.22,0,.92,-l*.47,dark);
+ g.userData.vehicleType=type;return g;
+}
+function randomTrafficVehicle(){
+ const type=trafficTypes[Math.floor(Math.random()*trafficTypes.length)];
+ const color=trafficColors[Math.floor(Math.random()*trafficColors.length)];
+ return buildTrafficVehicle(type,color);
+}
+const traffic=[];
+const trafficCount=12;
+for(let i=0;i<trafficCount;i++){
+ const vehicle=randomTrafficVehicle();
+ const lane=(i*3+Math.floor(Math.random()*2))%5;
+ vehicle.position.set((lane-2)*laneWidth,0,-65-i*31);
+ scene.add(vehicle);
+ traffic.push({mesh:vehicle,lane,speed:.48+Math.random()*.38});
+}
+function recycleTraffic(t){
+ scene.remove(t.mesh);
+ t.mesh=randomTrafficVehicle();
+ t.lane=Math.floor(Math.random()*5);
+ t.mesh.position.set((t.lane-2)*laneWidth,0,-360-Math.random()*100);
+ t.speed=.48+Math.random()*.38;
+ scene.add(t.mesh);
+}
 let laneIndex=2,targetX=0,currentSpeed=80,gear=3,active=false,lastTime=performance.now(),travel=0;
 const speeds=[150,115,80,45,18,0];
 function start(){active=true;document.getElementById('overlay').hidden=true;laneIndex=2;targetX=0;gear=3;currentSpeed=80;travel=0;car.position.x=0;camera.position.set(0,7.2,15)}
@@ -171,7 +259,7 @@ window.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp'
 document.querySelectorAll('.pad button').forEach(button=>button.addEventListener('pointerdown',event=>{event.preventDefault();control(button.dataset.key)}));
 function resize(){const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(canvas);resize();
-function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;if(active&&currentSpeed>0){const movement=currentSpeed/3.6*dt*2.7;travel+=movement;for(const dash of dashSegments){dash.position.z+=movement;if(dash.position.z>24)dash.position.z-=490}for(const item of vegetation){item.z+=movement;if(item.z>28)setPlant(item,item.x<0?-1:1,item.z-460)}updateVegetation();}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;if(active&&currentSpeed>0){const movement=currentSpeed/3.6*dt*2.7;travel+=movement;for(const dash of dashSegments){dash.position.z+=movement;if(dash.position.z>24)dash.position.z-=490}for(const item of vegetation){item.z+=movement;if(item.z>28)setPlant(item,item.x<0?-1:1,item.z-460)}updateVegetation();for(const t of traffic){t.mesh.position.z+=movement*t.speed;if(t.mesh.position.z>28)recycleTraffic(t);}}
 car.position.x+=(targetX-car.position.x)*Math.min(1,dt*7);car.rotation.z+=( -(targetX-car.position.x)*.045-car.rotation.z)*Math.min(1,dt*5);
 const cameraTargetX=car.position.x+0.12;camera.position.x+=(cameraTargetX-camera.position.x)*Math.min(1,dt*11);camera.position.y=6.9;camera.position.z=15.8;camera.lookAt(car.position.x,1.15,-16);
 renderer.render(scene,camera)}
