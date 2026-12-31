@@ -89,7 +89,6 @@ const bushMats=[0x34713c,0x4b8541,0x2d6240,0x77964a].map(mat);
 const crownMats=[0x286443,0x397b45,0x558b3f,0x6d9145,0x245b50].map(mat);
 const trunkInstanceMat=mat(0x76513a);
 const flowerMats=[0xffd84a,0xff7aa8,0xffffff,0xb99aff,0xf28c38].map(mat);
-function setPlant(item,side,z){item.x=side*(11.5+Math.random()*23);item.z=z+(Math.random()-.5)*2;item.s=.7+Math.random()*.75;}
 function batch(geometry,material,count,kind){
  const mesh=new THREE.InstancedMesh(geometry,material,count);
  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;scene.add(mesh);
