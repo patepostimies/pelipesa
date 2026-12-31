@@ -42,7 +42,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 const canvas=document.getElementById('view');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
 renderer.shadowMap.enabled=false;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc9e4);scene.fog=new THREE.Fog(0x9bc9e4,90,260);
 const camera=new THREE.PerspectiveCamera( sixty(),1,.1,500);
@@ -56,42 +56,50 @@ const road=new THREE.Mesh(new THREE.PlaneGeometry(roadWidth,520),asphalt);road.r
 for(const side of [-1,1]){const verge=new THREE.Mesh(new THREE.PlaneGeometry(34,520),grass);verge.rotation.x=-Math.PI/2;verge.position.set(side*27,-.18,-190);verge.receiveShadow=true;scene.add(verge)}
 for(let i=0;i<=5;i++){const x=-roadWidth/2+i*laneWidth;const edge=i===0||i===5;const stripe=new THREE.Mesh(new THREE.BoxGeometry(edge?.18:.09,.035,520),line);stripe.position.set(x,-.095,-190);scene.add(stripe)}
 const dashSegments=[];for(let lane=1;lane<5;lane++)for(let z=-430;z<60;z+=18){const dash=new THREE.Mesh(new THREE.BoxGeometry(.09,.04,7),line);dash.position.set(-roadWidth/2+lane*laneWidth,-.085,z);scene.add(dash);dashSegments.push(dash)}
+// Low-cost instanced roadside vegetation: many plants, only a handful of draw calls.
 const vegetation=[];
-const leafMats=[material(0x286443),material(0x397b45),material(0x558b3f),material(0x6d9145),material(0x245b50)];
-const flowerMats=[material(0xffd84a),material(0xff7aa8),material(0xffffff),material(0xb99aff),material(0xf28c38)];
-const bushMats=[material(0x34713c),material(0x4b8541),material(0x2d6240),material(0x77964a)];
-function makePlant(){
- const group=new THREE.Group(),kind=Math.random();
- if(kind<.32){
-  const bush=new THREE.Mesh(new THREE.SphereGeometry(.65+Math.random()*.5,9,7),bushMats[Math.floor(Math.random()*bushMats.length)]);
-  bush.scale.y=.65;bush.position.y=.48;group.add(bush);
-  for(let n=0;n<3;n++){const bud=new THREE.Mesh(new THREE.SphereGeometry(.28,8,6),bush.material);bud.position.set((Math.random()-.5)*.8,.55+Math.random()*.25,(Math.random()-.5)*.65);group.add(bud)}
- }else if(kind<.72){
-  const stemMat=material(0x397b39);
-  for(let n=0;n<5;n++){const h=.35+Math.random()*.65;const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,h,5),stemMat);stem.position.set((Math.random()-.5)*.9,h/2,(Math.random()-.5)*.8);group.add(stem);
-   const bloom=new THREE.Mesh(new THREE.SphereGeometry(.13+Math.random()*.07,7,6),flowerMats[Math.floor(Math.random()*flowerMats.length)]);bloom.scale.set(1,.7,1);bloom.position.set(stem.position.x,h,stem.position.z);group.add(bloom);
-   const center=new THREE.Mesh(new THREE.SphereGeometry(.045,6,5),flowerMats[0]);center.position.copy(bloom.position);group.add(center)}
- }else{
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,1.6,7),trunkMat);trunk.position.y=.8;group.add(trunk);
-  const crown=new THREE.Mesh(new THREE.SphereGeometry(1.05+Math.random()*.45,9,7),leafMats[Math.floor(Math.random()*leafMats.length)]);crown.position.y=2.15;crown.scale.y=1.25;group.add(crown);
- }
- return group;
+const bushGeometry=new THREE.SphereGeometry(1,7,5);
+const treeCrownGeometry=new THREE.ConeGeometry(1,1,7);
+const trunkGeometry=new THREE.CylinderGeometry(.11,.17,1,6);
+const flowerGeometry=new THREE.SphereGeometry(.12,6,5);
+const bushMaterials=[0x34713c,0x4b8541,0x2d6240,0x77964a].map(c=>new THREE.MeshLambertMaterial({color:c}));
+const crownMaterials=[0x286443,0x397b45,0x558b3f,0x6d9145,0x245b50].map(c=>new THREE.MeshLambertMaterial({color:c}));
+const trunkMaterial=new THREE.MeshLambertMaterial({color:0x76513a});
+const flowerMaterials=[0xffd84a,0xff7aa8,0xffffff,0xb99aff,0xf28c38].map(c=>new THREE.MeshLambertMaterial({color:c}));
+const plantMeshes=[];
+function addInstances(geometry,material,count,kind){
+ const mesh=new THREE.InstancedMesh(geometry,material,count);
+ mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);mesh.frustumCulled=false;scene.add(mesh);
+ const items=[];for(let i=0;i<count;i++){const item={x:0,z:0,y:0,s:1,kind};items.push(item)}
+ plantMeshes.push({mesh,items,kind});vegetation.push(...items);return items;
 }
-// Dense, continuous roadside vegetation over the full visible grass verges.
+const dummy=new THREE.Object3D();
+const total=260;
+const bushes=addInstances(bushGeometry,bushMaterials[0],total,'bush');
+const trees=addInstances(treeCrownGeometry,crownMaterials[0],total,'tree');
+const trunks=addInstances(trunkGeometry,trunkMaterial,total,'trunk');
+const flowers=flowerMaterials.map((m,i)=>addInstances(flowerGeometry,m,Math.floor(total*1.6/flowerMaterials.length),'flower'+i));
+function randomizePlant(item,side,z){
+ item.x=side*(11.2+Math.random()*23.5);item.z=z+(Math.random()-.5)*3;item.y=0;item.s=.65+Math.random()*1.1;
+}
 for(const side of [-1,1]){
- for(let z=-470;z<48;z+=3.0+Math.random()*2.2){
-  const count=2+Math.floor(Math.random()*3);
-  for(let n=0;n<count;n++){
-   const plant=makePlant();
-   const x=side*(11.2+Math.random()*23.5);
-   plant.position.set(x,0,z+(Math.random()-.5)*2.8);
-   plant.rotation.y=Math.random()*Math.PI*2;
-   const scale=.62+Math.random()*1.25;
-   plant.scale.setScalar(scale);
-   scene.add(plant);vegetation.push(plant);
-  }
+ for(let i=0;i<total/2;i++){randomizePlant(bushes[side===-1?i:i+total/2],side,-460+Math.random()*500);randomizePlant(trees[side===-1?i:i+total/2],side,-460+Math.random()*500);randomizePlant(trunks[side===-1?i:i+total/2],side,-460+Math.random()*500)}
+}
+flowers.forEach((items,idx)=>items.forEach(item=>randomizePlant(item,Math.random()<.5?-1:1,-460+Math.random()*500)));
+function updateVegetation(){
+ for(const batch of plantMeshes){
+  batch.items.forEach((item,i)=>{
+   dummy.position.set(item.x,item.y,item.z);
+   if(batch.kind==='bush'){dummy.scale.set(item.s*1.2,item.s*.65,item.s);dummy.rotation.set(0,0,0)}
+   else if(batch.kind==='tree'){dummy.position.y=2.1*item.s;dummy.scale.set(item.s,item.s*2.2,item.s);dummy.rotation.set(0,0,0)}
+   else if(batch.kind==='trunk'){dummy.position.y=.8*item.s;dummy.scale.set(item.s,item.s*1.6,item.s);dummy.rotation.set(0,0,0)}
+   else{dummy.position.y=.55*item.s;dummy.scale.setScalar(item.s);dummy.rotation.set(0,0,0)}
+   dummy.updateMatrix();batch.mesh.setMatrixAt(i,dummy.matrix);
+  });
+  batch.mesh.instanceMatrix.needsUpdate=true;
  }
 }
+updateVegetation();
 function buildCar(){const car=new THREE.Group();const paint=material(0xc9272d,.28,.32),dark=material(0x101820),glass=material(0x17384a,.16,.25),chrome=material(0xb9c5cc,.22,.75),rubber=material(0x101216);
 const body=new THREE.Mesh(new THREE.BoxGeometry(2.05,.72,4.45),paint);body.position.y=.83;body.castShadow=true;car.add(body);
 const hood=new THREE.Mesh(new THREE.BoxGeometry(1.94,.18,1.25),paint);hood.position.set(0,1.2,1.45);car.add(hood);
@@ -115,7 +123,7 @@ window.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','ArrowUp'
 document.querySelectorAll('.pad button').forEach(button=>button.addEventListener('pointerdown',event=>{event.preventDefault();control(button.dataset.key)}));
 function resize(){const width=canvas.clientWidth,height=canvas.clientHeight;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(canvas);resize();
-function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;if(active&&currentSpeed>0){const movement=currentSpeed/3.6*dt*2.7;travel+=movement;for(const dash of dashSegments){dash.position.z+=movement;if(dash.position.z>24)dash.position.z-=490}for(let i=0;i<vegetation.length;i++){const plant=vegetation[i];plant.position.z+=movement;if(plant.position.z>28){scene.remove(plant);const fresh=makePlant();fresh.position.set((plant.position.x<0?-1:1)*(12.5+Math.random()*8),0,plant.position.z-460);fresh.rotation.y=Math.random()*Math.PI*2;fresh.scale.setScalar(.65+Math.random()*.85);vegetation[i]=fresh;scene.add(fresh)}}}
+function animate(now){requestAnimationFrame(animate);const dt=Math.min(.05,(now-lastTime)/1000);lastTime=now;if(active&&currentSpeed>0){const movement=currentSpeed/3.6*dt*2.7;travel+=movement;for(const dash of dashSegments){dash.position.z+=movement;if(dash.position.z>24)dash.position.z-=490}for(const item of vegetation){item.z+=movement;if(item.z>28)randomizePlant(item,item.x<0?-1:1,item.z-460)}updateVegetation();}
 car.position.x+=(targetX-car.position.x)*Math.min(1,dt*7);car.rotation.z+=( -(targetX-car.position.x)*.045-car.rotation.z)*Math.min(1,dt*5);
 const cameraTargetX=car.position.x+0.12;camera.position.x+=(cameraTargetX-camera.position.x)*Math.min(1,dt*11);camera.position.y=6.9;camera.position.z=15.8;camera.lookAt(car.position.x,1.15,-16);
 renderer.render(scene,camera)}
