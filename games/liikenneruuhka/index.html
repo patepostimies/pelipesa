@@ -193,16 +193,30 @@ function buildTrafficVehicle(type,color){
   addBox(g,.48,.2,.55,0,.92,-.42,dark);
   addBox(g,.12,.48,.16,0,1.05,.65,paint);
   addBox(g,.72,.07,.08,0,1.18,.75,trafficHub);
-  const riderSeat=addBox(g,.34,.13,.48,0,1.0,-.55,dark);
+  addBox(g,.34,.13,.48,0,1.0,-.55,dark);
+  // Rider seated astride the motorcycle, facing forward (+Z).
+  const riderSuit=material(0x263b58,.8),helmet=material(0xf0f0e8,.25,.12),skin=material(0xc98e69);
+  addBox(g,.48,.62,.38,0,1.48,-.22,riderSuit);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),helmet);head.position.set(0,1.94,.18);g.add(head);
+  addBox(g,.34,.09,.08,0,1.91,.39,trafficGlass);
+  for(const side of [-1,1]){
+   const arm=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,.48,8),riderSuit);
+   arm.position.set(side*.24,1.52,.40);arm.rotation.x=Math.PI/2.5;arm.rotation.z=side*.28;g.add(arm);
+   const hand=new THREE.Mesh(new THREE.SphereGeometry(.085,8,6),skin);hand.position.set(side*.30,1.35,.67);g.add(hand);
+   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.52,8),riderSuit);
+   leg.position.set(side*.23,1.12,-.36);leg.rotation.x=-.45;leg.rotation.z=side*.25;g.add(leg);
+  }
   g.scale.set(.9,1,1);return g;
  }
  const [w,l,bh,cw,ch]=dims[type];
  const wheelZ=l*.34;
  addBox(g,w,bh,l,0,.62,0,paint);
  if(type==='truck'){
-  addBox(g,w*.88,1.55,l*.57,0,1.72,-.72,material(color,.55,0));
-  addBox(g,w*.86,1.25,l*.25,0,1.58,1.75,paint);
-  addBox(g,w*.78,.9,.035,0,1.85,1.89,glass);
+  // Cab is at the front (+Z); the long cargo body trails behind it.
+  addBox(g,w*.88,1.62,l*.34,0,1.72,1.18,paint);
+  addBox(g,w*.86,1.72,l*.54,0,1.82,-1.25,material(color,.55,0));
+  addBox(g,w*.78,.92,.035,0,1.88,2.06,glass);
+  addBox(g,w*.72,.78,.035,0,1.83,.30,glass);
  }else if(type==='pickup'){
   addBox(g,w*.84,.55,l*.32,0,1.0,-1.35,dark);
   addBox(g,w*.82,.12,l*.30,0,1.1,-1.35,paint);
@@ -228,12 +242,17 @@ function buildTrafficVehicle(type,color){
  g.userData.vehicleType=type;return g;
 }
 function randomTrafficVehicle(){
- const type=trafficTypes[Math.floor(Math.random()*trafficTypes.length)];
+ // Delivery vans and lorries are deliberately common in the traffic mix.
+ const weightedTypes=[
+  'hatchback','hatchback','sedan','sedan','suv','wagon','minivan','pickup',
+  'delivery','delivery','delivery','delivery','truck','truck','truck','sports','motorcycle'
+ ];
+ const type=weightedTypes[Math.floor(Math.random()*weightedTypes.length)];
  const color=trafficColors[Math.floor(Math.random()*trafficColors.length)];
  return buildTrafficVehicle(type,color);
 }
 const traffic=[];
-const trafficCount=12;
+const trafficCount=15;
 for(let i=0;i<trafficCount;i++){
  const vehicle=randomTrafficVehicle();
  const lane=(i*3+Math.floor(Math.random()*2))%5;
