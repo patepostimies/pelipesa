@@ -115,7 +115,7 @@ function updateVegetation(){
    dummy.position.set(item.x,0,item.z);
    if(b.kind==='bush'){dummy.position.y=.48*item.s;dummy.scale.set(1.25*item.s,.62*item.s,item.s)}
    else if(b.kind==='trunk'){dummy.position.y=.82*item.s;dummy.scale.set(item.s,1.65*item.s,item.s)}
-   else if(b.kind==='crown'){dummy.position.y=2.15*item.s;dummy.scale.set(1.12*item.s,2.15*item.s,1.12*item.s)}
+   else if(b.kind==='crown'){dummy.position.y=2.55*item.s;dummy.scale.set(1.45*item.s,2.6*item.s,1.45*item.s)}
    else{dummy.position.y=.72*item.s;dummy.scale.setScalar(item.s)}
    dummy.rotation.set(0,0,0);dummy.updateMatrix();b.mesh.setMatrixAt(i,dummy.matrix);
   });
